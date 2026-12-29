@@ -37,6 +37,7 @@ pub struct Vault {
     pub r#type: String,
     pub name: String,
     pub description: Option<String>,
+    /// Template given to new contacts; templates come from area B2's template list.
     #[schema(value_type = Option<i64>)]
     pub default_template_id: Option<Id>,
     /// `activity`, `life_events` or `life_metrics`.
@@ -109,6 +110,7 @@ async fn membership(state: &AppState, user: Uuid, vault: Uuid) -> ApiResult<user
     operation_id = "listVaults",
     tag = "Vaults",
     summary = "The caller's vaults",
+    description = "Vaults of the user's account the user is a member of, sorted by name (locale collation). Feeds the vault index page: each card shows up to 5 random contacts and the number of others.",
     responses((status = 200, description = "The vaults, by name.", body = VaultList)),
     extensions(("x-permission" = json!("user")), ("x-inventory" = json!(["R012", "R332"])), ("x-services" = json!([])))
 )]
@@ -147,6 +149,7 @@ pub struct VaultCreate {
     operation_id = "createVault",
     tag = "Vaults",
     summary = "Create a vault",
+    description = "Creates a `personal` vault with the account's first template as default template, makes the user its manager with their own contact in it, and seeds the default important date types (birthdate, deceased date), mood tracking parameters, life event categories and types, and quick fact templates.",
     request_body = VaultCreate,
     responses((status = 201, description = "The vault.", body = Vault), (status = 422, description = "Validation failed.")),
     extensions(("x-permission" = json!("user")), ("x-inventory" = json!(["R014", "R333"])), ("x-services" = json!(["CreateVault", "CreateContactImportantDateType"])))
@@ -182,6 +185,7 @@ pub async fn create_vault(
     operation_id = "getVault",
     tag = "Vaults",
     summary = "A vault",
+    description = "Also feeds the edit vault page (R016).",
     params(("vault_id" = uuid::Uuid, Path)),
     responses((status = 200, description = "The vault.", body = Vault), (status = 404, description = "Not found.")),
     extensions(("x-permission" = json!("vault:view")), ("x-inventory" = json!(["R016", "R334"])), ("x-services" = json!([])))
@@ -201,6 +205,7 @@ pub struct VaultUpdate {
     #[serde(default, with = "::serde_with::rust::double_option")]
     #[schema(value_type = Option<String>)]
     pub description: Option<Option<String>>,
+    /// Must be a template of the account.
     #[schema(value_type = Option<i64>)]
     pub default_template_id: Option<Id>,
     pub default_activity_tab: Option<String>,
@@ -219,6 +224,7 @@ pub struct VaultUpdate {
     operation_id = "updateVault",
     tag = "Vaults",
     summary = "Change a vault",
+    description = "`default_activity_tab` (the dashboard tab, shared by all members) can be changed by any member; every other field needs vault:manage. `default_template_id` must be a template of the account.",
     params(("vault_id" = uuid::Uuid, Path)),
     request_body = VaultUpdate,
     responses((status = 200, description = "The vault.", body = Vault), (status = 422, description = "Validation failed.")),
@@ -302,6 +308,7 @@ pub async fn update_vault(
     operation_id = "deleteVault",
     tag = "Vaults",
     summary = "Delete a vault",
+    description = "Deletes the vault's files from storage too (E009).",
     params(("vault_id" = uuid::Uuid, Path)),
     responses((status = 204, description = "Deleted."), (status = 403, description = "Not a manager."), (status = 404, description = "Not found.")),
     extensions(("x-permission" = json!("vault:manage")), ("x-inventory" = json!(["R018", "R336"])), ("x-services" = json!(["DestroyVault"])))
@@ -322,6 +329,7 @@ pub async fn delete_vault(
 
 #[derive(Serialize, ToSchema)]
 pub struct VaultMember {
+    /// `user.contact` is the user's own contact in this vault.
     pub user: UserSummary,
     /// 100 manager, 200 editor, 300 viewer.
     pub permission: i32,
@@ -380,6 +388,7 @@ pub async fn list_vault_members(
     operation_id = "listVaultMemberCandidates",
     tag = "Vaults",
     summary = "Account users who could be added",
+    description = "Users of the account who are not members of the vault yet.",
     params(("vault_id" = uuid::Uuid, Path)),
     responses((status = 200, description = "Users of the account who aren't members.", body = VaultMemberCandidateList)),
     extensions(("x-permission" = json!("vault:manage")), ("x-inventory" = json!(["R173"])), ("x-services" = json!([])))
@@ -423,6 +432,7 @@ fn check_permission(v: &mut Validator, p: Option<i32>) {
     operation_id = "addVaultMember",
     tag = "Vaults",
     summary = "Give an account user access to the vault",
+    description = "Creates the user's own contact in the vault (with the vault's default template) and schedules the vault's contact reminders for the user (one-time reminders only if never triggered). Adding yourself or an existing member is a 409.",
     params(("vault_id" = uuid::Uuid, Path)),
     request_body = VaultMemberCreate,
     responses(
@@ -470,6 +480,7 @@ pub struct VaultMemberUpdate {
     operation_id = "updateVaultMember",
     tag = "Vaults",
     summary = "Change a member's permission",
+    description = "Also needs the author to be account administrator (ChangeVaultAccess). Changing your own permission is a 409.",
     params(("vault_id" = uuid::Uuid, Path), ("user_id" = uuid::Uuid, Path)),
     request_body = VaultMemberUpdate,
     responses(
@@ -510,6 +521,7 @@ pub async fn update_vault_member(
     operation_id = "removeVaultMember",
     tag = "Vaults",
     summary = "Remove a member",
+    description = "Deletes the user's own contact in the vault (which removes the `user_vault` row) and the user's scheduled reminders for this vault's contacts. Removing yourself is a 409.",
     params(("vault_id" = uuid::Uuid, Path), ("user_id" = uuid::Uuid, Path)),
     responses((status = 204, description = "Removed."), (status = 409, description = "Yourself.")),
     extensions(("x-permission" = json!("vault:manage")), ("x-inventory" = json!(["R178"])), ("x-services" = json!(["RemoveVaultAccess"])))

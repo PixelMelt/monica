@@ -14,8 +14,11 @@ pub struct UserPreferences {
     pub name_order: String,
     /// `last_updated`, `asc` or `desc`.
     pub contact_sort_order: String,
+    /// Moment-style pattern the client formats dates with.
     pub date_format: String,
+    /// IANA zone id (see listReferenceTimezones); null means UTC.
     pub timezone: Option<String>,
+    /// `locale` uses the locale's convention.
     pub number_format: String,
     /// `km` or `mi`.
     pub distance_format: String,
@@ -35,6 +38,7 @@ pub struct CurrentUser {
     pub last_name: Option<String>,
     pub username: String,
     pub is_account_administrator: bool,
+    /// Whether the user administers this install (X010).
     pub is_instance_administrator: bool,
     /// A secret exists and is confirmed.
     pub two_factor_enabled: bool,

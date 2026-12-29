@@ -31,6 +31,7 @@ use utoipa_axum::routes;
     operation_id = "getContactVCard",
     tag = "Contacts",
     summary = "Download the contact as a vCard",
+    description = "Also refreshes the cached `contacts.vcard` (without touching `updated_at`), as `ExportVCard` does today.",
     params(("vault_id" = uuid::Uuid, Path), ("contact_id" = uuid::Uuid, Path)),
     responses((status = 200, description = "The vCard 4.0.", content_type = "text/vcard"), (status = 401, description = "No valid session or token (`unauthenticated`)."), (status = 403, description = "`forbidden`, `csrf_token_mismatch`, `email_not_verified`, `token_ability_missing`, `password_confirmation_required` or `signup_disabled`."), (status = 404, description = "Doesn't exist or isn't visible to the user (`not_found`).")),
     extensions(("x-permission" = json!("vault:view")), ("x-inventory" = json!(["R045"])), ("x-services" = json!(["ExportVCard"])))
@@ -208,6 +209,7 @@ pub struct SyncVaultAddressBookSubscriptionBody {
     operation_id = "listVaultAddressBookSubscriptions",
     tag = "Vaults",
     summary = "List the vault's CardDAV address book subscriptions",
+    description = "Remote address books synchronized into this vault (I003).",
     params(("vault_id" = uuid::Uuid, Path)),
     responses((status = 200, description = "Subscriptions, ordered by `created_at`.", body = AddressBookSubscriptionList), (status = 401, description = "No valid session or token (`unauthenticated`)."), (status = 403, description = "`forbidden`, `csrf_token_mismatch`, `email_not_verified`, `token_ability_missing`, `password_confirmation_required` or `signup_disabled`."), (status = 404, description = "Doesn't exist or isn't visible to the user (`not_found`).")),
     extensions(("x-permission" = json!("vault:manage")), ("x-inventory" = json!([])), ("x-services" = json!([])))
@@ -233,6 +235,7 @@ pub async fn list_vault_address_book_subscriptions(
     operation_id = "createVaultAddressBookSubscription",
     tag = "Vaults",
     summary = "Subscribe the vault to a remote CardDAV address book",
+    description = "Replaces the `monica:newaddressbooksubscription` command. The server discovers the address book at `base_uri` with the credentials (DNS SRV and well-known lookup, capabilities), stores the subscription for the current user, then queues a forced first sync (J009). Discovery failure is a 422 on `base_uri`.",
     params(("vault_id" = uuid::Uuid, Path)),
     request_body = AddressBookSubscriptionCreate,
     responses((status = 201, description = "The created subscription.", body = AddressBookSubscription), (status = 401, description = "No valid session or token (`unauthenticated`)."), (status = 403, description = "`forbidden`, `csrf_token_mismatch`, `email_not_verified`, `token_ability_missing`, `password_confirmation_required` or `signup_disabled`."), (status = 404, description = "Doesn't exist or isn't visible to the user (`not_found`)."), (status = 422, description = "`validation_failed` (with `errors`), `storage_limit_exceeded` or `vault_user_limit_reached`.")),
@@ -314,6 +317,7 @@ pub async fn get_vault_address_book_subscription(
     operation_id = "updateVaultAddressBookSubscription",
     tag = "Vaults",
     summary = "Change a subscription's credentials, direction, frequency or state",
+    description = "An inactive subscription is skipped by the hourly sync (J002).",
     params(("vault_id" = uuid::Uuid, Path), ("subscription_id" = uuid::Uuid, Path)),
     request_body = AddressBookSubscriptionUpdate,
     responses((status = 200, description = "The updated subscription.", body = AddressBookSubscription), (status = 401, description = "No valid session or token (`unauthenticated`)."), (status = 403, description = "`forbidden`, `csrf_token_mismatch`, `email_not_verified`, `token_ability_missing`, `password_confirmation_required` or `signup_disabled`."), (status = 404, description = "Doesn't exist or isn't visible to the user (`not_found`)."), (status = 422, description = "`validation_failed` (with `errors`), `storage_limit_exceeded` or `vault_user_limit_reached`.")),
@@ -365,6 +369,7 @@ pub async fn update_vault_address_book_subscription(
     operation_id = "deleteVaultAddressBookSubscription",
     tag = "Vaults",
     summary = "Delete a subscription",
+    description = "Contacts already imported stay in the vault.",
     params(("vault_id" = uuid::Uuid, Path), ("subscription_id" = uuid::Uuid, Path)),
     responses((status = 204, description = "Done; no body."), (status = 401, description = "No valid session or token (`unauthenticated`)."), (status = 403, description = "`forbidden`, `csrf_token_mismatch`, `email_not_verified`, `token_ability_missing`, `password_confirmation_required` or `signup_disabled`."), (status = 404, description = "Doesn't exist or isn't visible to the user (`not_found`).")),
     extensions(("x-permission" = json!("vault:manage")), ("x-inventory" = json!([])), ("x-services" = json!([])))
@@ -386,6 +391,7 @@ pub async fn delete_vault_address_book_subscription(
     operation_id = "syncVaultAddressBookSubscription",
     tag = "Vaults",
     summary = "Queue a synchronization now",
+    description = "Queues SynchronizeAddressBooks (J009) on the high queue, as the `monica:updateaddressbooksubscription` command does. `force` runs a full sync instead of sync-collection.",
     params(("vault_id" = uuid::Uuid, Path), ("subscription_id" = uuid::Uuid, Path)),
     request_body = SyncVaultAddressBookSubscriptionBody,
     responses((status = 202, description = "Queued; no body."), (status = 401, description = "No valid session or token (`unauthenticated`)."), (status = 403, description = "`forbidden`, `csrf_token_mismatch`, `email_not_verified`, `token_ability_missing`, `password_confirmation_required` or `signup_disabled`."), (status = 404, description = "Doesn't exist or isn't visible to the user (`not_found`)."), (status = 422, description = "`validation_failed` (with `errors`), `storage_limit_exceeded` or `vault_user_limit_reached`.")),

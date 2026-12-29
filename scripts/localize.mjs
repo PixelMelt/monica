@@ -3,7 +3,7 @@
 // --remove-missing drops the unused ones), machine-translates the empty
 // values with Google Translate, and sorts the files.
 //
-//   node scripts/localize.mjs [--remove-missing] [--restart] [--no-translate]
+//   bun scripts/localize.mjs [--remove-missing] [--restart] [--no-translate]
 //
 // Keys are found as amirami/localizator found them (config/localizator.php)
 // in the SPA (`$t`, `trans`, `wTrans`, `transChoice`, `$tChoice`), and in the

@@ -34,7 +34,7 @@ trap cleanup EXIT INT TERM
 bin="${MONICA_BIN:-${CARGO_TARGET_DIR:-$root/rust/target}/debug/monica}"
 if [ "${SMOKE_SKIP_BUILD:-}" != 1 ]; then
   echo "Building the SPA…"
-  (cd "$root" && corepack yarn build) >"$out/build-spa.log" 2>&1 || { tail -30 "$out/build-spa.log"; exit 1; }
+  (cd "$root" && bun run build) >"$out/build-spa.log" 2>&1 || { tail -30 "$out/build-spa.log"; exit 1; }
   if [ -z "${MONICA_BIN:-}" ]; then
     echo "Building the server…"
     cargo build --manifest-path "$root/rust/Cargo.toml" --bin monica >"$out/build-server.log" 2>&1 \
@@ -78,4 +78,4 @@ curl -sf "http://127.0.0.1:$port/up" >/dev/null || { echo "The server did not st
 # The browser test. `monica test-reminders` runs against the same database
 # (it refuses to run in production, hence APP_ENV=local for it only).
 BASE="http://127.0.0.1:$port" OUT="$out" PUSHOVER_DIR="$out/pushover" MONICA_BIN="$bin" \
-  VDIRSYNCER="$here/.venv/bin/vdirsyncer" node "$here/smoke.mjs"
+  VDIRSYNCER="$here/.venv/bin/vdirsyncer" bun "$here/smoke.mjs"

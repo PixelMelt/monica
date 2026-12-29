@@ -1,7 +1,7 @@
 # Monica server (Rust)
 
 The Rust rewrite of Monica's backend: one HTTP API under `/api/v1` (see
-`docs/rewrite/api-design.md` and `docs/rewrite/openapi.yaml`), CardDAV/CalDAV
+`docs/rewrite/api-design.md` and `resources/js/api/openapi.json`), CardDAV/CalDAV
 at `/dav`, and the SPA. Plan and status: `plan.md`, `docs/rewrite/inventory.md`.
 
 ## Run
@@ -70,6 +70,8 @@ the next test of the same process, and databases left by dead processes
 are dropped.
 
 Lint: `cargo clippy --all-targets -- -D warnings` and `cargo fmt --check`.
+`bun run check` in the repository root runs these, the tests on SQLite and the
+frontend's checks; `bun run check:all` tests on the three engines.
 
 ## Schema
 

@@ -61,6 +61,7 @@ pub async fn setup_required(state: &AppState) -> ApiResult<bool> {
     operation_id = "getInstance",
     tag = "Auth",
     summary = "Public information about this instance",
+    description = "Feeds the login and first-run setup pages (V001, V008) and the footer. The login wallpaper (D008) and help links (D009) are SPA assets.",
     security(()),
     responses((status = 200, description = "The instance information.", body = Instance)),
     extensions(("x-permission" = json!("public")), ("x-inventory" = json!(["V001", "V008"])), ("x-services" = json!([])))

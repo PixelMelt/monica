@@ -35,8 +35,8 @@ Rust (`rust/`) and the Vue frontend served as a standalone app:
 With Docker:
 
 ```
-yarn docker:build
-yarn docker:run
+bun run docker:build
+bun run docker:run
 ```
 
 Then open http://localhost:8080. From source, configuration and the
@@ -45,14 +45,20 @@ Then open http://localhost:8080. From source, configuration and the
 
 ## Develop
 
-- `cargo test --manifest-path rust/Cargo.toml` runs the server's tests
-  (SQLite by default; MySQL and Postgres as described in `rust/README.md`).
-- `yarn dev` serves the frontend with hot reload against a running server
-  (`MONICA_SERVER_URL`, default `http://localhost:8000`); `yarn lint` and
-  `yarn build` check and build it.
-- `tests/smoke/run.sh` drives the whole app in a headless browser.
+The server is built with Cargo, the frontend with [Bun](https://bun.sh) and
+Vite; every task is a `bun run` script (after `bun install`):
+
+- `bun run check` runs every check: ESLint, the script tests, rustfmt, Clippy
+  and the server's tests on SQLite. `bun run check:all` also runs the server's
+  tests on MySQL and Postgres (see `rust/README.md` for their containers), and
+  `bun run test` only the server's tests on SQLite.
+- `bun run build` builds the frontend, `bun run build:all` the server too
+  (release). Mind the `run`: `bun build` and `bun test` are Bun's own commands.
+- `bun run dev` serves the frontend with hot reload against a running server
+  (`MONICA_SERVER_URL`, default `http://localhost:8000`).
+- `bun run smoke` drives the whole app in a headless browser.
 - The API is documented in `resources/js/api/openapi.json`, generated from
-  the server (`yarn api:generate` also regenerates the frontend's client).
+  the server (`bun run api:generate` also regenerates the frontend's client).
 
 ## Credits and license
 

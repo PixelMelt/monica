@@ -1,10 +1,8 @@
 # Monica API v1: design
 
-Status: draft for the phase 1 ★ approval. The spec itself is
-`docs/rewrite/openapi.yaml`, assembled from `docs/rewrite/api/*.yaml` by
-`docs/rewrite/tools/spec.py`. Once the Rust server exists, utoipa generates the
-spec from the code and this draft becomes the target the generated spec is
-checked against.
+The spec itself is `resources/js/api/openapi.json`, which utoipa generates
+from the Rust server (`bun run api:generate`). The YAML draft it was first
+written as is in the git history (`docs/rewrite/api/`).
 
 Inventory IDs (`R…`, `V…`, `X…`, see `inventory.md`) are cited where a rule
 comes from current behaviour.
@@ -360,7 +358,7 @@ Each aggregate's module/section shapes reuse the schemas of the matching
 resource endpoints, so a client that prefers per-resource calls gets the same
 objects.
 
-## 13. Spec conventions (for `docs/rewrite/api/*.yaml`)
+## 13. Spec conventions (the `#[utoipa::path]` annotations)
 
 - `operationId`: `<verb><Resource>`, camelCase, unique: `listContactNotes`,
   `createContactNote`, `updateContactNote`, `deleteContactNote`,
@@ -369,15 +367,12 @@ objects.
   `Contact modules`, `Groups`, `Journals`, `Reference`, `Files`.
 - Every operation carries:
   - `x-permission` (§9),
-  - `x-inventory`: the inventory rows it covers (`[R066]`), so coverage can be
-    checked mechanically,
+  - `x-inventory`: the inventory rows it covers (`[R066]`),
   - `x-services`: the PHP services it ports (`[CreateNote]`),
   - optionally `x-composite` (§3) and `x-field-permissions` (§9),
   - responses for success and every error status it can return, via the
     shared `components/responses`.
-- Rows that are ported without an operation (SPA-only pages, redirects,
-  `/dav`) are listed in `x-not-api` with the reason, in `00-base.yaml` or in
-  the area's fragment. Operations with no inventory row (list endpoints a
+- Operations with no inventory row (list endpoints a
   module reuses, the reference lists) have `x-inventory: []`.
 - Schemas: `<Thing>` for the read model, `<Thing>Create` and `<Thing>Update`
   for bodies (`Update` has no required fields, matching PATCH). Validation

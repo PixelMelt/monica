@@ -8,26 +8,25 @@ widget and the UI of removed features.
 
 ## 1. Pieces
 
-| File | Role |
-|---|---|
-| `index.html`, `resources/js/app.js`, `App.vue` | Entry. `App.vue` renders the route's page with the props its loader returned, keyed by URL (pages remount on every visit, as with Inertia). |
-| `router/routes.js` | Every page: Laravel's URL and route name, the page component, its loader. |
-| `router/index.js` | Guards (login, email verification, guest pages, password confirmation, error page) and `route(name, params)` (Ziggy's `route()`, for SPA pages only; also a global in templates). `visit(url)` replaces `router.visit`. |
-| `router/Link.vue`, `router/Head.vue` | Replace Inertia's `<Link>` and `<Head>`. |
-| `lib/session.js` | `session.instance`, `session.user` (`CurrentUser` with `preferences`), `session.vaults` (`BootstrapVault[]`), fetched once per visit. `userName()`, `localeIetf()`. |
-| `lib/form.js` | `useForm()` replacing Inertia's: fields + `errors`, `processing`, `recentlySuccessful`, `reset`, `clearErrors`, `data`, and `submit(send, {onSuccess, onError, onFinish})`. `pageErrors` feeds `Components/ValidationErrors.vue`. |
-| `lib/format.js` | DateHelper (`formatDate`, `formatUserDate`, `isoFormat`, …), NameHelper (`contactName`), `label()` for seeded names, `sortByCollator`. |
-| `lib/helpers.js` | Other `app/Helpers` ports: money, distance, file size, map links, important/reminder dates, slice date range, `avatar()`, `contactCard()`, `contactInformation()`, `groupsSummary()`. |
-| `lib/help.js` | `helpUrl`, `helpLinks` (`$page.props.help_links` is now the global `helpLinks`). |
-| `api/client.js` (generated) | One function per `operationId`: `op(params, body)`; `params` holds path and query parameters by name, `body` the JSON body or a `FormData`. `urls.<op>(params)` builds the URL of binary GETs (avatars, file content, vCard) for `<img src>` and downloads. |
-| `api/runtime.js` | `ApiError` (`status`, `code`, `errors` as `{field: [messages]}`, and `response.data` = `{message, errors}` so existing `.catch((e) => (this.form.errors = e.response.data))` blocks keep working). CSRF handled here. |
-| `loaders/<area>.js` | One loader per route: fetches what the page needs and returns its props. |
-| `adapters/<area>.js` | Ports of the ViewHelpers: API objects → the props the page already expects. |
-| `adapters/paginator.js` | `PaginatorHelper::getData` from a list's `meta` (for `Components/Pagination.vue`). |
+| File                                           | Role                                                                                                                                                                                                                                                        |
+| ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `index.html`, `resources/js/app.js`, `App.vue` | Entry. `App.vue` renders the route's page with the props its loader returned, keyed by URL (pages remount on every visit, as with Inertia).                                                                                                                 |
+| `router/routes.js`                             | Every page: Laravel's URL and route name, the page component, its loader.                                                                                                                                                                                   |
+| `router/index.js`                              | Guards (login, email verification, guest pages, password confirmation, error page) and `route(name, params)` (Ziggy's `route()`, for SPA pages only; also a global in templates). `visit(url)` replaces `router.visit`.                                     |
+| `router/Link.vue`, `router/Head.vue`           | Replace Inertia's `<Link>` and `<Head>`.                                                                                                                                                                                                                    |
+| `lib/session.js`                               | `session.instance`, `session.user` (`CurrentUser` with `preferences`), `session.vaults` (`BootstrapVault[]`), fetched once per visit. `userName()`, `localeIetf()`.                                                                                         |
+| `lib/form.js`                                  | `useForm()` replacing Inertia's: fields + `errors`, `processing`, `recentlySuccessful`, `reset`, `clearErrors`, `data`, and `submit(send, {onSuccess, onError, onFinish})`. `pageErrors` feeds `Components/ValidationErrors.vue`.                           |
+| `lib/format.js`                                | DateHelper (`formatDate`, `formatUserDate`, `isoFormat`, …), NameHelper (`contactName`), `label()` for seeded names, `sortByCollator`.                                                                                                                      |
+| `lib/helpers.js`                               | Other `app/Helpers` ports: money, distance, file size, map links, important/reminder dates, slice date range, `avatar()`, `contactCard()`, `contactInformation()`, `groupsSummary()`.                                                                       |
+| `lib/help.js`                                  | `helpUrl`, `helpLinks` (`$page.props.help_links` is now the global `helpLinks`).                                                                                                                                                                            |
+| `api/client.js` (generated)                    | One function per `operationId`: `op(params, body)`; `params` holds path and query parameters by name, `body` the JSON body or a `FormData`. `urls.<op>(params)` builds the URL of binary GETs (avatars, file content, vCard) for `<img src>` and downloads. |
+| `api/runtime.js`                               | `ApiError` (`status`, `code`, `errors` as `{field: [messages]}`, and `response.data` = `{message, errors}` so existing `.catch((e) => (this.form.errors = e.response.data))` blocks keep working). CSRF handled here.                                       |
+| `loaders/<area>.js`                            | One loader per route: fetches what the page needs and returns its props.                                                                                                                                                                                    |
+| `adapters/<area>.js`                           | Ports of the ViewHelpers: API objects → the props the page already expects.                                                                                                                                                                                 |
+| `adapters/paginator.js`                        | `PaginatorHelper::getData` from a list's `meta` (for `Components/Pagination.vue`).                                                                                                                                                                          |
 
-`yarn api:draft` rebuilds `docs/rewrite/openapi.yaml` from the fragments and
-regenerates `resources/js/api/*` from it. (At the end, `yarn api:generate`
-generates the same files from the Rust server's spec.)
+`bun run api:generate` generates `resources/js/api/*` from the Rust server's
+spec.
 
 ## 2. Porting a page
 
@@ -90,10 +89,8 @@ otherwise.
 4. Don't edit `router/*`, `lib/*`, `api/*`, `App.vue`, `app.js`,
    `Layouts/*` or other areas' loaders/adapters. Helpers you need that
    aren't in `lib/` go in your adapters file; list them in the report.
-5. Spec gaps: fix the fragment of your area in `docs/rewrite/api/` (field
-   or parameter missing, an operation missing), keeping the conventions of
-   api-design.md, then `yarn api:draft`. Operations already implemented in
-   Rust are frozen (the list is in your brief); report gaps in those
-   instead. List every spec change in the report.
-6. `yarn lint` has no error and no new warning in your files; `yarn vite
-   build` passes.
+5. Spec gaps: fix the handlers of your area in `rust/src/api/` (field or
+   parameter missing, an operation missing), keeping the conventions of
+   api-design.md, then `bun run api:generate`. List every spec change in the report.
+6. `bun run lint` has no error and no new warning in your files; `bun run
+build` passes.

@@ -34,7 +34,9 @@ pub struct NotificationChannel {
     /// `HH:MM`, in the user's timezone.
     pub preferred_time: Option<String>,
     pub active: bool,
+    /// Consecutive send failures; at 10 (`max_notification_failures`) the channel is deactivated.
     pub fails: i32,
+    /// When Pushover accepted the keys (at creation).
     #[schema(value_type = Option<String>, format = DateTime)]
     pub verified_at: Option<Timestamp>,
     #[schema(value_type = String, format = DateTime)]
@@ -79,6 +81,7 @@ async fn channel(state: &AppState, id: &Identity, channel_id: Id) -> ApiResult<u
     operation_id = "listNotificationChannels",
     tag = "Me",
     summary = "The user's notification channels",
+    description = "Pushover channels (email and Telegram are removed), ordered by `id`.",
     responses((status = 200, description = "The channels, by id.", body = NotificationChannelList)),
     extensions(("x-permission" = json!("user")), ("x-inventory" = json!(["R221"])), ("x-services" = json!([])))
 )]
@@ -163,6 +166,7 @@ pub async fn create_notification_channel(
     operation_id = "getNotificationChannel",
     tag = "Me",
     summary = "A notification channel",
+    description = "The header of the channel's log page (R228).",
     params(("notification_channel_id" = i64, Path)),
     responses((status = 200, description = "The channel.", body = NotificationChannel), (status = 404, description = "Not found.")),
     extensions(("x-permission" = json!("user")), ("x-inventory" = json!(["R228"])), ("x-services" = json!([])))
@@ -186,6 +190,7 @@ pub struct NotificationChannelUpdate {
     operation_id = "updateNotificationChannel",
     tag = "Me",
     summary = "Turn a channel on or off",
+    description = "Activating resets `fails` to 0 and schedules the user's contact reminders on the channel; deactivating deletes its scheduled reminders.",
     params(("notification_channel_id" = i64, Path)),
     request_body = NotificationChannelUpdate,
     responses((status = 200, description = "The channel.", body = NotificationChannel), (status = 422, description = "Validation failed.")),
@@ -222,6 +227,7 @@ pub async fn update_notification_channel(
     operation_id = "deleteNotificationChannel",
     tag = "Me",
     summary = "Delete a channel",
+    description = "Also deletes its scheduled reminders and its log.",
     params(("notification_channel_id" = i64, Path)),
     responses((status = 204, description = "Deleted."), (status = 404, description = "Not found.")),
     extensions(("x-permission" = json!("user")), ("x-inventory" = json!(["R227"])), ("x-services" = json!(["DestroyUserNotificationChannel"])))
@@ -265,6 +271,7 @@ pub struct NotificationLogList {
     operation_id = "listNotificationChannelLogs",
     tag = "Me",
     summary = "What was sent through a channel",
+    description = "Rows of `user_notification_sent`, ordered by `sent_at` descending.",
     params(("notification_channel_id" = i64, Path), PageQuery),
     responses((status = 200, description = "Newest first.", body = NotificationLogList)),
     extensions(("x-permission" = json!("user")), ("x-inventory" = json!(["R228"])), ("x-services" = json!([])))
@@ -294,6 +301,7 @@ pub async fn list_notification_channel_logs(
     operation_id = "sendNotificationChannelTest",
     tag = "Me",
     summary = "Send a test notification",
+    description = "Sends \"This is a test notification for <name>\" (in the user's locale) through Pushover and adds a log entry with that text. 502 `notification_failed` when Pushover doesn't take it.",
     params(("notification_channel_id" = i64, Path)),
     responses(
         (status = 204, description = "Sent."),

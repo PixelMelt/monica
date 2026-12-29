@@ -6,11 +6,25 @@
 // The first argument holds the path and query parameters by name, the second
 // the request body (an object, or FormData for uploads). Binary GET
 // operations also get a URL builder in `urls` (for <img src>, downloads).
-// Usage: node scripts/generate-api-client.mjs resources/js/api/openapi.json
+// Usage: bun scripts/generate-api-client.mjs resources/js/api/openapi.json
 
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const spec = JSON.parse(readFileSync(process.argv[2], 'utf8'));
+
+// The server writes the `x-…` keys in random order: sort them, so that the
+// file only changes when the API does.
+const isExtension = ([key]) => key.startsWith('x-');
+const sortExtensions = (_, value) => {
+  if (value === null || typeof value !== 'object' || Array.isArray(value)) return value;
+  const entries = Object.entries(value);
+  return Object.fromEntries([
+    ...entries.filter((e) => !isExtension(e)),
+    ...entries.filter(isExtension).sort(([a], [b]) => (a < b ? -1 : 1)),
+  ]);
+};
+writeFileSync(process.argv[2], JSON.stringify(spec, sortExtensions, 2) + '\n');
+
 const out = [];
 const urls = [];
 const methods = ['get', 'post', 'put', 'patch', 'delete'];

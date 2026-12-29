@@ -410,6 +410,7 @@ pub struct GetContactPageQuery {
     operation_id = "getContactPage",
     tag = "Contacts",
     summary = "Everything the contact page shows (aggregate, api-design.md §12)",
+    description = "Has no side effect; the SPA calls `recordContactView` when it opens the page. When the contact has no template, `header_modules`, `template_pages` and `modules` are empty and the SPA shows the template picker (R055).",
     params(("vault_id" = uuid::Uuid, Path), ("contact_id" = uuid::Uuid, Path), GetContactPageQuery),
     responses((status = 200, description = "The page data.", body = ContactPage), (status = 401, description = "No valid session or token (`unauthenticated`)."), (status = 403, description = "`forbidden`, `csrf_token_mismatch`, `email_not_verified`, `token_ability_missing`, `password_confirmation_required` or `signup_disabled`."), (status = 404, description = "Doesn't exist or isn't visible to the user (`not_found`).")),
     extensions(("x-permission" = json!("vault:view")), ("x-inventory" = json!(["R041", "R057"])), ("x-services" = json!([])))

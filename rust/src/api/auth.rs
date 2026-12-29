@@ -35,6 +35,7 @@ fn client_ip(headers: &HeaderMap) -> String {
     operation_id = "getCsrfCookie",
     tag = "Auth",
     summary = "Prime the XSRF-TOKEN cookie",
+    description = "Sets the `XSRF-TOKEN` cookie (and a guest session) so the first unsafe request, usually the login, can send `X-XSRF-TOKEN` (api-design.md §7.2). Replaces `/sanctum/csrf-cookie`.",
     security(()),
     responses((status = 204, description = "Done; no body.")),
     extensions(("x-permission" = json!("public")), ("x-inventory" = json!(["V037"])), ("x-services" = json!([])))
@@ -48,6 +49,7 @@ pub async fn get_csrf_cookie(session: Session) -> StatusCode {
 pub struct LoginCredentials {
     pub username: Option<String>,
     pub password: Option<String>,
+    /// Keep the session for 5 years instead of the session lifetime.
     #[serde(default)]
     pub remember: bool,
 }
@@ -66,6 +68,7 @@ pub struct LoginResult {
     operation_id = "logIn",
     tag = "Auth",
     summary = "Log in with username and password",
+    description = "Without confirmed 2FA, starts the session (new session id) and returns the user. With confirmed 2FA, the session only holds a pending login (user id, `remember`) until POST /auth/two-factor-challenge. Usernames ignore case. Wrong credentials: 422 on `username`. 5 attempts per minute per username and IP.",
     security(()),
     request_body = LoginCredentials,
     responses(
@@ -110,6 +113,7 @@ pub async fn log_in(
 
 #[derive(Deserialize, ToSchema)]
 pub struct TwoFactorChallenge {
+    /// TOTP code.
     pub code: Option<String>,
     pub recovery_code: Option<String>,
 }
@@ -120,6 +124,7 @@ pub struct TwoFactorChallenge {
     operation_id = "completeTwoFactorChallenge",
     tag = "Auth",
     summary = "Finish a login with a 2FA or recovery code",
+    description = "Send `code` or `recovery_code`. A used recovery code is replaced by a new one. Uses the `remember` given at login. Wrong code: 422. No pending login in the session: 401. 5 attempts per minute per pending login.",
     security(()),
     request_body = TwoFactorChallenge,
     responses(
@@ -177,6 +182,7 @@ pub async fn complete_two_factor_challenge(
     operation_id = "logOut",
     tag = "Auth",
     summary = "End the browser session",
+    description = "Ends the cookie session and rotates the CSRF token. Bearer clients revoke their token with DELETE /me/tokens/{token_id} instead.",
     responses((status = 204, description = "Done; no body."), (status = 401, description = "Not logged in.")),
     extensions(("x-permission" = json!("user")), ("x-inventory" = json!(["V003"])), ("x-services" = json!([])))
 )]
@@ -189,6 +195,7 @@ pub async fn log_out(Auth(id): Auth, session: Session) -> StatusCode {
 
 #[derive(Deserialize, ToSchema)]
 pub struct PasswordConfirmation {
+    /// The current password.
     pub password: Option<String>,
 }
 
@@ -198,6 +205,7 @@ pub struct PasswordConfirmation {
     operation_id = "confirmPassword",
     tag = "Auth",
     summary = "Confirm the password for sensitive actions (3 hours)",
+    description = "Records the confirmation time in the cookie session; sensitive actions pass for 3 hours after it (api-design.md §7.4). Wrong password: 422 on `password`. A user without a password always passes.",
     request_body = PasswordConfirmation,
     responses((status = 204, description = "Confirmed."), (status = 422, description = "Wrong password (on `password`).")),
     extensions(("x-permission" = json!("user")), ("x-inventory" = json!(["V017"])), ("x-services" = json!([])))
@@ -236,6 +244,7 @@ pub struct PasswordConfirmationStatusQuery {
     operation_id = "getPasswordConfirmationStatus",
     tag = "Auth",
     summary = "Whether the password was confirmed in the last 3 hours",
+    description = "Used by the SPA's `ConfirmsPassword` component before a sensitive action.",
     params(PasswordConfirmationStatusQuery),
     responses((status = 200, description = "The status.", body = PasswordConfirmationStatus)),
     extensions(("x-permission" = json!("user")), ("x-inventory" = json!(["V016"])), ("x-services" = json!([])))
@@ -255,6 +264,7 @@ pub struct Registration {
     pub last_name: Option<String>,
     pub username: Option<String>,
     pub password: Option<String>,
+    /// Must equal `password`.
     pub password_confirmation: Option<String>,
 }
 

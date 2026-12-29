@@ -4,17 +4,20 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "build:all": "bun run build && cargo build --release --locked --manifest-path rust/Cargo.toml",
     "preview": "vite preview",
     "lint": "eslint *.js resources",
     "format": "prettier --write '**/*.{js,vue,css,scss,json,yml,md}'",
-    "postinstall": "husky install",
+    "postinstall": "husky",
     "test": "cargo test --manifest-path rust/Cargo.toml",
+    "test:scripts": "bun test ./scripts/",
+    "check": "bun run lint && bun run test:scripts && rust/scripts/check.sh sqlite",
+    "check:all": "bun run lint && bun run test:scripts && rust/scripts/check.sh sqlite mysql postgres",
+    "smoke": "tests/smoke/run.sh",
     "docker:build": "docker build -f rust/Dockerfile -t monica-next .",
     "docker:run": "docker run --name monica -p 8080:8080 -e APP_KEY=\"$(docker run --rm monica-next monica key-generate)\" -v monica-data:/var/lib/monica monica-next",
-    "api:generate": "cargo run -q --manifest-path rust/Cargo.toml -- openapi > resources/js/api/openapi.json && openapi-typescript resources/js/api/openapi.json -o resources/js/api/schema.d.ts && node scripts/generate-api-client.mjs resources/js/api/openapi.json && prettier --write resources/js/api/client.js resources/js/api/schema.d.ts",
-    "api:draft": "python3 docs/rewrite/tools/spec.py --json resources/js/api/openapi.json && openapi-typescript resources/js/api/openapi.json -o resources/js/api/schema.d.ts && node scripts/generate-api-client.mjs resources/js/api/openapi.json && prettier --write resources/js/api/client.js resources/js/api/schema.d.ts",
-    "localize": "node scripts/localize.mjs",
-    "test:scripts": "node --test scripts/*.test.mjs"
+    "api:generate": "cargo run -q --manifest-path rust/Cargo.toml -- openapi > resources/js/api/openapi.json && openapi-typescript resources/js/api/openapi.json -o resources/js/api/schema.d.ts && bun scripts/generate-api-client.mjs resources/js/api/openapi.json && prettier --write resources/js/api/openapi.json resources/js/api/client.js resources/js/api/schema.d.ts",
+    "localize": "bun scripts/localize.mjs"
   },
   "devDependencies": {
     "@popperjs/core": "^2.11.8",
@@ -59,5 +62,5 @@
       "prettier --write --ignore-unknown"
     ]
   },
-  "packageManager": "yarn@4.6.0"
+  "packageManager": "bun@1.4.5"
 }

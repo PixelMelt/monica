@@ -99,6 +99,7 @@ async fn account_user(state: &AppState, id: &Identity, user_id: Uuid) -> ApiResu
     operation_id = "listAccountUsers",
     tag = "Account",
     summary = "The account's users",
+    description = "Ordered by `created_at`. The client marks the current user by comparing ids with GET /me/bootstrap.",
     responses((status = 200, description = "By creation date.", body = AccountUserList)),
     extensions(("x-permission" = json!("account:member")), ("x-inventory" = json!(["R229", "R330"])), ("x-services" = json!([])))
 )]
@@ -119,6 +120,7 @@ pub struct AccountUserCreate {
     pub username: Option<String>,
     /// The user's first password; they can change it in their profile.
     pub password: Option<String>,
+    /// Must equal `password`.
     pub password_confirmation: Option<String>,
     #[serde(default)]
     pub is_account_administrator: bool,
@@ -130,6 +132,7 @@ pub struct AccountUserCreate {
     operation_id = "createAccountUser",
     tag = "Account",
     summary = "Add a user, with a username and a first password",
+    description = "In place of email invitations: the administrator gives the new user a username and a first password, which they can change in their profile.",
     request_body = AccountUserCreate,
     responses((status = 201, description = "The new user.", body = AccountUser), (status = 422, description = "Validation failed.")),
     extensions(("x-permission" = json!("account:admin")), ("x-inventory" = json!(["R231"])), ("x-services" = json!(["CreateUser"])))
@@ -200,6 +203,7 @@ pub struct AccountUserUpdate {
     operation_id = "updateAccountUser",
     tag = "Account",
     summary = "Make a user an administrator, or not",
+    description = "Removing your own privilege is a 409.",
     params(("user_id" = uuid::Uuid, Path)),
     request_body = AccountUserUpdate,
     responses(
@@ -239,6 +243,7 @@ pub async fn update_account_user(
     operation_id = "deleteAccountUser",
     tag = "Account",
     summary = "Delete a user of the account",
+    description = "Needs a password confirmation (api-design.md §7.4). Also deletes every vault the user manages that has no other manager. Deleting yourself is a 409.",
     params(("user_id" = uuid::Uuid, Path)),
     request_body = PasswordConfirmation,
     responses((status = 204, description = "Deleted."), (status = 409, description = "Yourself."), (status = 422, description = "Wrong password.")),

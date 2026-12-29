@@ -95,7 +95,7 @@ Stop for approval at each ★.
 - Every inventory row is marked done (with a test) or removed.
 - `cargo test` passes on SQLite, MySQL and Postgres.
 - `cargo clippy -- -D warnings` and `cargo fmt --check` pass.
-- `yarn lint` and `yarn build` pass; the frontend makes no request outside the
+- `bun run lint` and `bun run build` pass; the frontend makes no request outside the
   generated client; no code for removed features is left in the frontend.
 - On a fresh install with PHP not running: sign up, verify email, enable 2FA,
   create a vault and contacts, use every contact module, upload/view/delete a

@@ -1,7 +1,7 @@
 # Browser smoke test
 
-`tests/smoke/run.sh` checks the rewrite end to end, the way a user would use
-it: it builds the SPA (`corepack yarn build`) and the Rust server, starts a
+`bun run smoke` (`tests/smoke/run.sh`) checks the rewrite end to end, the way a user would use
+it: it builds the SPA (`bun run build`) and the Rust server, starts a
 fake Pushover API and the server on a fresh SQLite data directory
 (production mode, nothing of the Laravel app or PHP), and drives the SPA in
 headless Chrome (`smoke.mjs`, `puppeteer-core` with `/usr/bin/google-chrome`).
@@ -11,7 +11,7 @@ Steps:
 1. First run: any page leads to the setup page, which creates the first user
    (username and password); log out, check sign-up is closed, log in.
 2. Enable two-factor authentication on the profile page (TOTP codes computed
-   in Node), log out, log in again through the 2FA challenge.
+   in the test), log out, log in again through the 2FA challenge.
 3. Create a vault and two contacts.
 4. Add, edit and delete an item of every module of the default contact
    template (and quick facts, mood, posts), checking each change after a

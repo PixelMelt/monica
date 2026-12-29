@@ -7,15 +7,6 @@
 /rust/data
 /rust/target
 /rust/target-copy
-.pnp.*
-.yarn/*
-!.yarn/patches
-!.yarn/plugins
-!.yarn/releases
-!.yarn/sdks
-!.yarn/versions
 .env
 .DS_Store
 .idea
-npm-debug.log
-yarn-error.log

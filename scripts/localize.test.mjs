@@ -1,4 +1,4 @@
-// node --test scripts/localize.test.mjs
+// bun test ./scripts/
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';

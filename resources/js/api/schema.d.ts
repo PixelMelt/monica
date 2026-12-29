@@ -28,7 +28,10 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** List the account's address types */
+    /**
+     * List the account's address types
+     * @description Ordered by id; the client sorts by the displayed name (X017).
+     */
     get: operations['listAddressTypes'];
     put?: never;
     /** Add an address type */
@@ -49,7 +52,10 @@ export interface paths {
     get?: never;
     put?: never;
     post?: never;
-    /** Delete an address type */
+    /**
+     * Delete an address type
+     * @description Addresses of this type get `address_type_id` null.
+     */
     delete: operations['deleteAddressType'];
     options?: never;
     head?: never;
@@ -64,7 +70,10 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** List call reason types with their reasons */
+    /**
+     * List call reason types with their reasons
+     * @description Types ordered by id (the client sorts by the displayed label, X017); each type's `reasons` ordered by id.
+     */
     get: operations['listCallReasonTypes'];
     put?: never;
     /** Add a call reason type */
@@ -85,7 +94,10 @@ export interface paths {
     get?: never;
     put?: never;
     post?: never;
-    /** Delete a call reason type and its reasons */
+    /**
+     * Delete a call reason type and its reasons
+     * @description Also deletes every call logged with one of its reasons (foreign key cascade).
+     */
     delete: operations['deleteCallReasonType'];
     options?: never;
     head?: never;
@@ -120,7 +132,10 @@ export interface paths {
     get?: never;
     put?: never;
     post?: never;
-    /** Delete a call reason */
+    /**
+     * Delete a call reason
+     * @description Also deletes every call logged with this reason (foreign key cascade).
+     */
     delete: operations['deleteCallReason'];
     options?: never;
     head?: never;
@@ -135,7 +150,10 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** List the account's contact information types */
+    /**
+     * List the account's contact information types
+     * @description Ordered by id. The settings page groups them by `type` and sorts each group by the displayed name (X017); group labels are static in the client.
+     */
     get: operations['listContactInformationTypes'];
     put?: never;
     /** Add a contact information type */
@@ -156,7 +174,10 @@ export interface paths {
     get?: never;
     put?: never;
     post?: never;
-    /** Delete a contact information type */
+    /**
+     * Delete a contact information type
+     * @description Also deletes the contact information of this type (foreign key cascade). A type with `can_be_deleted: false` (email, phone) is a 409.
+     */
     delete: operations['deleteContactInformationType'];
     options?: never;
     head?: never;
@@ -171,7 +192,10 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** List all currencies with their state in the account */
+    /**
+     * List all currencies with their state in the account
+     * @description Ordered by `code`. `active=true` gives the currencies offered in money fields (loans).
+     */
     get: operations['listAccountCurrencies'];
     put?: never;
     post?: never;
@@ -228,7 +252,10 @@ export interface paths {
     delete?: never;
     options?: never;
     head?: never;
-    /** Activate or deactivate one currency */
+    /**
+     * Activate or deactivate one currency
+     * @description Sets `active` to the value sent (today's endpoint flipped it).
+     */
     patch: operations['updateAccountCurrency'];
     trace?: never;
   };
@@ -239,7 +266,10 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** List the account's emotions */
+    /**
+     * List the account's emotions
+     * @description Seeded per account at signup; there is no management UI. Ordered by id.
+     */
     get: operations['listEmotions'];
     put?: never;
     post?: never;
@@ -256,7 +286,10 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** List the account's genders */
+    /**
+     * List the account's genders
+     * @description Ordered by id; the client sorts by the displayed name (X017).
+     */
     get: operations['listGenders'];
     put?: never;
     /** Add a gender */
@@ -277,7 +310,10 @@ export interface paths {
     get?: never;
     put?: never;
     post?: never;
-    /** Delete a gender */
+    /**
+     * Delete a gender
+     * @description Contacts with this gender get `gender_id` null.
+     */
     delete: operations['deleteGender'];
     options?: never;
     head?: never;
@@ -295,7 +331,10 @@ export interface paths {
     /** List the account's gift occasions */
     get: operations['listGiftOccasions'];
     put?: never;
-    /** Add a gift occasion */
+    /**
+     * Add a gift occasion
+     * @description The new occasion goes last.
+     */
     post: operations['createGiftOccasion'];
     delete?: never;
     options?: never;
@@ -313,11 +352,17 @@ export interface paths {
     get?: never;
     put?: never;
     post?: never;
-    /** Delete a gift occasion */
+    /**
+     * Delete a gift occasion
+     * @description The occasions after it move up one position.
+     */
     delete: operations['deleteGiftOccasion'];
     options?: never;
     head?: never;
-    /** Rename or move a gift occasion */
+    /**
+     * Rename or move a gift occasion
+     * @description Changing `position` shifts the siblings in between.
+     */
     patch: operations['updateGiftOccasion'];
     trace?: never;
   };
@@ -331,7 +376,10 @@ export interface paths {
     /** List the account's gift states */
     get: operations['listGiftStates'];
     put?: never;
-    /** Add a gift state */
+    /**
+     * Add a gift state
+     * @description The new state goes last.
+     */
     post: operations['createGiftState'];
     delete?: never;
     options?: never;
@@ -349,11 +397,17 @@ export interface paths {
     get?: never;
     put?: never;
     post?: never;
-    /** Delete a gift state */
+    /**
+     * Delete a gift state
+     * @description The states after it move up one position.
+     */
     delete: operations['deleteGiftState'];
     options?: never;
     head?: never;
-    /** Rename or move a gift state */
+    /**
+     * Rename or move a gift state
+     * @description Changing `position` shifts the siblings in between.
+     */
     patch: operations['updateGiftState'];
     trace?: never;
   };
@@ -364,10 +418,16 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** List group types with their roles */
+    /**
+     * List group types with their roles
+     * @description Ordered by `position`, roles too. Also feeds the group type and role pickers on groups and on a contact's groups module.
+     */
     get: operations['listGroupTypes'];
     put?: never;
-    /** Create a group type */
+    /**
+     * Create a group type
+     * @description Appended after the last one, with no roles.
+     */
     post: operations['createGroupType'];
     delete?: never;
     options?: never;
@@ -385,11 +445,17 @@ export interface paths {
     get?: never;
     put?: never;
     post?: never;
-    /** Delete a group type */
+    /**
+     * Delete a group type
+     * @description Deletes its roles and moves the group types after it up by one. Groups of this type get `group_type_id = null`; members with one of its roles get `group_type_role_id = null`.
+     */
     delete: operations['deleteGroupType'];
     options?: never;
     head?: never;
-    /** Rename or move a group type */
+    /**
+     * Rename or move a group type
+     * @description Moving shifts the other group types.
+     */
     patch: operations['updateGroupType'];
     trace?: never;
   };
@@ -402,7 +468,10 @@ export interface paths {
     };
     get?: never;
     put?: never;
-    /** Add a role to a group type */
+    /**
+     * Add a role to a group type
+     * @description Appended after the last role.
+     */
     post: operations['createGroupTypeRole'];
     delete?: never;
     options?: never;
@@ -420,11 +489,17 @@ export interface paths {
     get?: never;
     put?: never;
     post?: never;
-    /** Delete a group type role */
+    /**
+     * Delete a group type role
+     * @description Moves the roles after it up by one. Group members with this role get `group_type_role_id = null`.
+     */
     delete: operations['deleteGroupTypeRole'];
     options?: never;
     head?: never;
-    /** Rename or move a group type role */
+    /**
+     * Rename or move a group type role
+     * @description Moving shifts the group type's other roles.
+     */
     patch: operations['updateGroupTypeRole'];
     trace?: never;
   };
@@ -435,7 +510,10 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** List the account's module definitions */
+    /**
+     * List the account's module definitions
+     * @description Ordered by `id`; the settings page sorts by display name client-side. Modules are seeded with the account and can't be created, edited or deleted.
+     */
     get: operations['listAccountModules'];
     put?: never;
     post?: never;
@@ -452,7 +530,10 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** List the account's pet categories */
+    /**
+     * List the account's pet categories
+     * @description Ordered by id; the client sorts by the displayed name (X017).
+     */
     get: operations['listPetCategories'];
     put?: never;
     /** Add a pet category */
@@ -473,7 +554,10 @@ export interface paths {
     get?: never;
     put?: never;
     post?: never;
-    /** Delete a pet category */
+    /**
+     * Delete a pet category
+     * @description Also deletes the pets in this category (foreign key cascade).
+     */
     delete: operations['deletePetCategory'];
     options?: never;
     head?: never;
@@ -488,10 +572,16 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** List post templates with their sections */
+    /**
+     * List post templates with their sections
+     * @description Ordered by `position`, sections too. Also feeds the template picker when writing a journal post.
+     */
     get: operations['listPostTemplates'];
     put?: never;
-    /** Create a post template */
+    /**
+     * Create a post template
+     * @description Appended after the last one, with `can_be_deleted: true` and no sections.
+     */
     post: operations['createPostTemplate'];
     delete?: never;
     options?: never;
@@ -509,11 +599,17 @@ export interface paths {
     get?: never;
     put?: never;
     post?: never;
-    /** Delete a post template */
+    /**
+     * Delete a post template
+     * @description Deletes its sections; existing posts keep their own sections. The others keep their positions. 409 when `can_be_deleted` is false (today only the UI prevents it).
+     */
     delete: operations['deletePostTemplate'];
     options?: never;
     head?: never;
-    /** Rename or move a post template */
+    /**
+     * Rename or move a post template
+     * @description Moving shifts the other post templates.
+     */
     patch: operations['updatePostTemplate'];
     trace?: never;
   };
@@ -526,7 +622,10 @@ export interface paths {
     };
     get?: never;
     put?: never;
-    /** Add a section to a post template */
+    /**
+     * Add a section to a post template
+     * @description Appended after the last section, with `can_be_deleted: true`.
+     */
     post: operations['createPostTemplateSection'];
     delete?: never;
     options?: never;
@@ -544,11 +643,17 @@ export interface paths {
     get?: never;
     put?: never;
     post?: never;
-    /** Delete a post template section */
+    /**
+     * Delete a post template section
+     * @description The other sections keep their positions. 409 when `can_be_deleted` is false (today not checked).
+     */
     delete: operations['deletePostTemplateSection'];
     options?: never;
     head?: never;
-    /** Rename or move a post template section */
+    /**
+     * Rename or move a post template section
+     * @description Moving shifts the template's other sections.
+     */
     patch: operations['updatePostTemplateSection'];
     trace?: never;
   };
@@ -559,7 +664,10 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** List the account's pronouns */
+    /**
+     * List the account's pronouns
+     * @description Ordered by id; the client sorts by the displayed name (X017).
+     */
     get: operations['listPronouns'];
     put?: never;
     /** Add a pronoun */
@@ -580,7 +688,10 @@ export interface paths {
     get?: never;
     put?: never;
     post?: never;
-    /** Delete a pronoun */
+    /**
+     * Delete a pronoun
+     * @description Contacts with this pronoun get `pronoun_id` null.
+     */
     delete: operations['deletePronoun'];
     options?: never;
     head?: never;
@@ -595,7 +706,10 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** List relationship group types with their relationship types */
+    /**
+     * List relationship group types with their relationship types
+     * @description Group types ordered by id (the client sorts by the displayed name, X017); each group's `types` ordered by id.
+     */
     get: operations['listRelationshipGroupTypes'];
     put?: never;
     /** Add a relationship group type */
@@ -616,7 +730,10 @@ export interface paths {
     get?: never;
     put?: never;
     post?: never;
-    /** Delete a relationship group type */
+    /**
+     * Delete a relationship group type
+     * @description Also deletes its relationship types and every relationship using them (foreign key cascade). A group with `can_be_deleted: false` is a 409.
+     */
     delete: operations['deleteRelationshipGroupType'];
     options?: never;
     head?: never;
@@ -651,7 +768,10 @@ export interface paths {
     get?: never;
     put?: never;
     post?: never;
-    /** Delete a relationship type */
+    /**
+     * Delete a relationship type
+     * @description Also deletes every relationship of this type (foreign key cascade). A type with `can_be_deleted: false` is a 409.
+     */
     delete: operations['deleteRelationshipType'];
     options?: never;
     head?: never;
@@ -669,7 +789,10 @@ export interface paths {
     /** List the account's religions */
     get: operations['listReligions'];
     put?: never;
-    /** Add a religion */
+    /**
+     * Add a religion
+     * @description The new religion goes last.
+     */
     post: operations['createReligion'];
     delete?: never;
     options?: never;
@@ -687,11 +810,17 @@ export interface paths {
     get?: never;
     put?: never;
     post?: never;
-    /** Delete a religion */
+    /**
+     * Delete a religion
+     * @description The religions after it move up one position; contacts with it get `religion_id` null.
+     */
     delete: operations['deleteReligion'];
     options?: never;
     head?: never;
-    /** Rename or move a religion */
+    /**
+     * Rename or move a religion
+     * @description Changing `position` shifts the siblings in between.
+     */
     patch: operations['updateReligion'];
     trace?: never;
   };
@@ -702,10 +831,16 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** List the account's contact templates */
+    /**
+     * List the account's contact templates
+     * @description Ordered by `id`. The settings page sorts by display name client-side, as names can be translation keys. Also used to pick a template when creating a contact, on a contact without a template and in vault settings.
+     */
     get: operations['listTemplates'];
     put?: never;
-    /** Create a contact template */
+    /**
+     * Create a contact template
+     * @description Also creates the template's fixed contact information page (`type: contact_information`, position 1, `can_be_deleted: false`).
+     */
     post: operations['createTemplate'];
     delete?: never;
     options?: never;
@@ -720,11 +855,17 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** Get a template with its pages */
+    /**
+     * Get a template with its pages
+     * @description `pages` holds every page ordered by `position`, including the contact information page; the settings page shows that one apart and doesn't let it be renamed, moved or deleted.
+     */
     get: operations['getTemplate'];
     put?: never;
     post?: never;
-    /** Delete a template */
+    /**
+     * Delete a template
+     * @description Deletes its pages too. Contacts using it get `template_id = null` and vaults using it as default get `default_template_id = null`. 409 when `can_be_deleted` is false (today only the UI prevents it).
+     */
     delete: operations['deleteTemplate'];
     options?: never;
     head?: never;
@@ -741,7 +882,10 @@ export interface paths {
     };
     get?: never;
     put?: never;
-    /** Add a page to a template */
+    /**
+     * Add a page to a template
+     * @description Appended after the last page, with `type: null`, `can_be_deleted: true` and `slug` derived from `name`.
+     */
     post: operations['createTemplatePage'];
     delete?: never;
     options?: never;
@@ -756,15 +900,24 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** Get a template page with its modules */
+    /**
+     * Get a template page with its modules
+     * @description `modules` are the modules on the page, ordered by their position on it. `available_modules` are the account's modules that may go on this page: those with `reserved_to_contact_information` true for the contact information page, false for any other page.
+     */
     get: operations['getTemplatePage'];
     put?: never;
     post?: never;
-    /** Delete a template page */
+    /**
+     * Delete a template page
+     * @description Removes the page's module assignments; the modules and the contacts' data stay. The other pages keep their positions. 409 when `can_be_deleted` is false (the contact information page; today only the UI prevents it, and deleting it breaks the contact page).
+     */
     delete: operations['deleteTemplatePage'];
     options?: never;
     head?: never;
-    /** Rename or move a template page */
+    /**
+     * Rename or move a template page
+     * @description Renaming also regenerates `slug`. Moving shifts the template's other pages. Positions count every page of the template; the contact information page sits at 1, so the settings page sends 2 or more.
+     */
     patch: operations['updateTemplatePage'];
     trace?: never;
   };
@@ -776,14 +929,23 @@ export interface paths {
       cookie?: never;
     };
     get?: never;
-    /** Put a module on a template page */
+    /**
+     * Put a module on a template page
+     * @description Appends the account module after the page's last module. If it is already on the page, nothing changes.
+     */
     put: operations['addTemplatePageModule'];
     post?: never;
-    /** Take a module off a template page */
+    /**
+     * Take a module off a template page
+     * @description The module and the contacts' data stay; the page's other modules keep their positions. 404 if the module isn't on the page.
+     */
     delete: operations['removeTemplatePageModule'];
     options?: never;
     head?: never;
-    /** Move a module on a template page */
+    /**
+     * Move a module on a template page
+     * @description Shifts the page's other modules. 404 if the module isn't on the page.
+     */
     patch: operations['updateTemplatePageModule'];
     trace?: never;
   };
@@ -794,10 +956,16 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** The account's users */
+    /**
+     * The account's users
+     * @description Ordered by `created_at`. The client marks the current user by comparing ids with GET /me/bootstrap.
+     */
     get: operations['listAccountUsers'];
     put?: never;
-    /** Add a user, with a username and a first password */
+    /**
+     * Add a user, with a username and a first password
+     * @description In place of email invitations: the administrator gives the new user a username and a first password, which they can change in their profile.
+     */
     post: operations['createAccountUser'];
     delete?: never;
     options?: never;
@@ -816,11 +984,17 @@ export interface paths {
     get: operations['getAccountUser'];
     put?: never;
     post?: never;
-    /** Delete a user of the account */
+    /**
+     * Delete a user of the account
+     * @description Needs a password confirmation (api-design.md §7.4). Also deletes every vault the user manages that has no other manager. Deleting yourself is a 409.
+     */
     delete: operations['deleteAccountUser'];
     options?: never;
     head?: never;
-    /** Make a user an administrator, or not */
+    /**
+     * Make a user an administrator, or not
+     * @description Removing your own privilege is a 409.
+     */
     patch: operations['updateAccountUser'];
     trace?: never;
   };
@@ -831,7 +1005,10 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** The accounts of this install */
+    /**
+     * The accounts of this install
+     * @description Oldest first, each with its users and how much it holds.
+     */
     get: operations['listAdminAccounts'];
     put?: never;
     /**
@@ -855,7 +1032,10 @@ export interface paths {
     get?: never;
     put?: never;
     post?: never;
-    /** Delete an account with its users, vaults and files */
+    /**
+     * Delete an account with its users, vaults and files
+     * @description Sensitive action (api-design.md §7.4). 409 for the caller's own account.
+     */
     delete: operations['deleteAdminAccount'];
     options?: never;
     head?: never;
@@ -871,7 +1051,10 @@ export interface paths {
     };
     get?: never;
     put?: never;
-    /** Confirm the password for sensitive actions (3 hours) */
+    /**
+     * Confirm the password for sensitive actions (3 hours)
+     * @description Records the confirmation time in the cookie session; sensitive actions pass for 3 hours after it (api-design.md §7.4). Wrong password: 422 on `password`. A user without a password always passes.
+     */
     post: operations['confirmPassword'];
     delete?: never;
     options?: never;
@@ -886,7 +1069,10 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** Whether the password was confirmed in the last 3 hours */
+    /**
+     * Whether the password was confirmed in the last 3 hours
+     * @description Used by the SPA's `ConfirmsPassword` component before a sensitive action.
+     */
     get: operations['getPasswordConfirmationStatus'];
     put?: never;
     post?: never;
@@ -903,7 +1089,10 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** Prime the XSRF-TOKEN cookie */
+    /**
+     * Prime the XSRF-TOKEN cookie
+     * @description Sets the `XSRF-TOKEN` cookie (and a guest session) so the first unsafe request, usually the login, can send `X-XSRF-TOKEN` (api-design.md §7.2). Replaces `/sanctum/csrf-cookie`.
+     */
     get: operations['getCsrfCookie'];
     put?: never;
     post?: never;
@@ -922,7 +1111,10 @@ export interface paths {
     };
     get?: never;
     put?: never;
-    /** Log in with username and password */
+    /**
+     * Log in with username and password
+     * @description Without confirmed 2FA, starts the session (new session id) and returns the user. With confirmed 2FA, the session only holds a pending login (user id, `remember`) until POST /auth/two-factor-challenge. Usernames ignore case. Wrong credentials: 422 on `username`. 5 attempts per minute per username and IP.
+     */
     post: operations['logIn'];
     delete?: never;
     options?: never;
@@ -939,7 +1131,10 @@ export interface paths {
     };
     get?: never;
     put?: never;
-    /** End the browser session */
+    /**
+     * End the browser session
+     * @description Ends the cookie session and rotates the CSRF token. Bearer clients revoke their token with DELETE /me/tokens/{token_id} instead.
+     */
     post: operations['logOut'];
     delete?: never;
     options?: never;
@@ -976,7 +1171,10 @@ export interface paths {
     };
     get?: never;
     put?: never;
-    /** Finish a login with a 2FA or recovery code */
+    /**
+     * Finish a login with a 2FA or recovery code
+     * @description Send `code` or `recovery_code`. A used recovery code is replaced by a new one. Uses the `remember` given at login. Wrong code: 422. No pending login in the session: 401. 5 attempts per minute per pending login.
+     */
     post: operations['completeTwoFactorChallenge'];
     delete?: never;
     options?: never;
@@ -991,7 +1189,10 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** Public information about this instance */
+    /**
+     * Public information about this instance
+     * @description Feeds the login and first-run setup pages (V001, V008) and the footer. The login wallpaper (D008) and help links (D009) are SPA assets.
+     */
     get: operations['getInstance'];
     put?: never;
     post?: never;
@@ -1008,14 +1209,20 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** The logged-in user */
+    /**
+     * The logged-in user
+     * @description Also replaces `GET /api/user` (R329) and the user part of the profile page (V029).
+     */
     get: operations['getMe'];
     put?: never;
     post?: never;
     delete?: never;
     options?: never;
     head?: never;
-    /** Change name or username */
+    /**
+     * Change name or username
+     * @description The username is kept trimmed and in lower case, and must be no other user's.
+     */
     patch: operations['updateMe'];
     trace?: never;
   };
@@ -1026,7 +1233,10 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** Everything the layout needs (aggregate) */
+    /**
+     * Everything the layout needs (aggregate)
+     * @description Aggregate (api-design.md §12) replacing `VaultIndexViewHelper::layoutData` and the shared Inertia props: the user with preferences, their vaults with permission and tab visibility, and the instance info (footer version).
+     */
     get: operations['getBootstrap'];
     put?: never;
     post?: never;
@@ -1043,7 +1253,10 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** The user's notification channels */
+    /**
+     * The user's notification channels
+     * @description Pushover channels (email and Telegram are removed), ordered by `id`.
+     */
     get: operations['listNotificationChannels'];
     put?: never;
     /**
@@ -1064,15 +1277,24 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** A notification channel */
+    /**
+     * A notification channel
+     * @description The header of the channel's log page (R228).
+     */
     get: operations['getNotificationChannel'];
     put?: never;
     post?: never;
-    /** Delete a channel */
+    /**
+     * Delete a channel
+     * @description Also deletes its scheduled reminders and its log.
+     */
     delete: operations['deleteNotificationChannel'];
     options?: never;
     head?: never;
-    /** Turn a channel on or off */
+    /**
+     * Turn a channel on or off
+     * @description Activating resets `fails` to 0 and schedules the user's contact reminders on the channel; deactivating deletes its scheduled reminders.
+     */
     patch: operations['updateNotificationChannel'];
     trace?: never;
   };
@@ -1083,7 +1305,10 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** What was sent through a channel */
+    /**
+     * What was sent through a channel
+     * @description Rows of `user_notification_sent`, ordered by `sent_at` descending.
+     */
     get: operations['listNotificationChannelLogs'];
     put?: never;
     post?: never;
@@ -1102,7 +1327,10 @@ export interface paths {
     };
     get?: never;
     put?: never;
-    /** Send a test notification */
+    /**
+     * Send a test notification
+     * @description Sends "This is a test notification for <name>" (in the user's locale) through Pushover and adds a log entry with that text. 502 `notification_failed` when Pushover doesn't take it.
+     */
     post: operations['sendNotificationChannelTest'];
     delete?: never;
     options?: never;
@@ -1118,7 +1346,10 @@ export interface paths {
       cookie?: never;
     };
     get?: never;
-    /** Change the password */
+    /**
+     * Change the password
+     * @description Wrong `current_password`: 422 on it. Deletes pending reset tokens and ends the user's other sessions (today through `AuthenticateSession`); the current session stays.
+     */
     put: operations['updateMyPassword'];
     post?: never;
     delete?: never;
@@ -1134,14 +1365,20 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** Display and format preferences */
+    /**
+     * Display and format preferences
+     * @description Feeds the preferences page (R212). Its option lists are the enums of `UserPreferences`, the locales come from getInstance and the timezones from listReferenceTimezones; the formatted examples (name, dates, numbers) are built by the client.
+     */
     get: operations['getMyPreferences'];
     put?: never;
     post?: never;
     delete?: never;
     options?: never;
     head?: never;
-    /** Change display and format preferences */
+    /**
+     * Change display and format preferences
+     * @description One field per former form (R213–R219) plus the contacts list sort (R038).
+     */
     patch: operations['updateMyPreferences'];
     trace?: never;
   };
@@ -1152,7 +1389,10 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** The user's browser sessions, most recent first */
+    /**
+     * The user's browser sessions, most recent first
+     * @description Rows of `sessions` for this user, most recently active first, for the profile page (V029). Session ids are never returned.
+     */
     get: operations['listMySessions'];
     put?: never;
     post?: never;
@@ -1171,7 +1411,10 @@ export interface paths {
     };
     get?: never;
     put?: never;
-    /** Log out every other browser session */
+    /**
+     * Log out every other browser session
+     * @description Deletes this user's `sessions` rows except the current one (X026). Sensitive action; wrong password: 422 on `password`.
+     */
     post: operations['logOutOtherSessions'];
     delete?: never;
     options?: never;
@@ -1186,10 +1429,16 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** The user's API tokens */
+    /**
+     * The user's API tokens
+     * @description Ordered by `created_at`. The token values are never returned again.
+     */
     get: operations['listMyTokens'];
     put?: never;
-    /** Create an API token */
+    /**
+     * Create an API token
+     * @description Returns the plain-text token once; only its SHA-256 is stored (X027). Cookie session only: a bearer token gets 403 `forbidden`.
+     */
     post: operations['createMyToken'];
     delete?: never;
     options?: never;
@@ -1211,7 +1460,10 @@ export interface paths {
     delete: operations['deleteMyToken'];
     options?: never;
     head?: never;
-    /** Change a token's abilities */
+    /**
+     * Change a token's abilities
+     * @description Cookie session only, so a token can't widen its own abilities.
+     */
     patch: operations['updateMyToken'];
     trace?: never;
   };
@@ -1224,9 +1476,15 @@ export interface paths {
     };
     get?: never;
     put?: never;
-    /** Start enabling 2FA */
+    /**
+     * Start enabling 2FA
+     * @description Generates a TOTP secret and 8 recovery codes, replacing an unconfirmed secret. 2FA is active only after confirmTwoFactor. 409 when 2FA is already confirmed. Sensitive action.
+     */
     post: operations['enableTwoFactor'];
-    /** Turn 2FA off */
+    /**
+     * Turn 2FA off
+     * @description Clears the secret, recovery codes and confirmation. Sensitive action.
+     */
     delete: operations['disableTwoFactor'];
     options?: never;
     head?: never;
@@ -1242,7 +1500,10 @@ export interface paths {
     };
     get?: never;
     put?: never;
-    /** Confirm 2FA with a first code */
+    /**
+     * Confirm 2FA with a first code
+     * @description Sets `two_factor_confirmed_at`; from then on login asks for a code. Wrong code or no pending secret: 422 on `code`.
+     */
     post: operations['confirmTwoFactor'];
     delete?: never;
     options?: never;
@@ -1257,10 +1518,16 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** The current recovery codes */
+    /**
+     * The current recovery codes
+     * @description Empty list when 2FA has no secret. Sensitive action; as a GET has no body, it needs the session confirmation (bearer clients regenerate instead).
+     */
     get: operations['getTwoFactorRecoveryCodes'];
     put?: never;
-    /** Replace the recovery codes */
+    /**
+     * Replace the recovery codes
+     * @description 409 when 2FA has no secret. Sensitive action.
+     */
     post: operations['regenerateTwoFactorRecoveryCodes'];
     delete?: never;
     options?: never;
@@ -1275,7 +1542,10 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** Countries, ordered by name */
+    /**
+     * Countries, ordered by name
+     * @description ISO 3166-1 countries from the `rinvex/countries` data set.
+     */
     get: operations['listReferenceCountries'];
     put?: never;
     post?: never;
@@ -1292,7 +1562,10 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** All currencies, ordered by code */
+    /**
+     * All currencies, ordered by code
+     * @description The full currency list (D003). The loan form's pick-list is the account's enabled currencies, `listAccountCurrencies?active=true`.
+     */
     get: operations['listReferenceCurrencies'];
     put?: never;
     post?: never;
@@ -1309,7 +1582,10 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** ISO 639-1 languages, ordered by name */
+    /**
+     * ISO 639-1 languages, ordered by name
+     * @description From the `matriphe/iso-639` data set; `name` falls back to English when there is no translation.
+     */
     get: operations['listReferenceLanguages'];
     put?: never;
     post?: never;
@@ -1326,7 +1602,10 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** Timezones the user can pick, ordered by id */
+    /**
+     * Timezones the user can pick, ordered by id
+     * @description `GMT`, `UTC` and the IANA zone ids, for the preferences page (R212), which groups them by the part before the first `/`.
+     */
     get: operations['listReferenceTimezones'];
     put?: never;
     post?: never;
@@ -1343,10 +1622,16 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** The caller's vaults */
+    /**
+     * The caller's vaults
+     * @description Vaults of the user's account the user is a member of, sorted by name (locale collation). Feeds the vault index page: each card shows up to 5 random contacts and the number of others.
+     */
     get: operations['listVaults'];
     put?: never;
-    /** Create a vault */
+    /**
+     * Create a vault
+     * @description Creates a `personal` vault with the account's first template as default template, makes the user its manager with their own contact in it, and seeds the default important date types (birthdate, deceased date), mood tracking parameters, life event categories and types, and quick fact templates.
+     */
     post: operations['createVault'];
     delete?: never;
     options?: never;
@@ -1361,15 +1646,24 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** A vault */
+    /**
+     * A vault
+     * @description Also feeds the edit vault page (R016).
+     */
     get: operations['getVault'];
     put?: never;
     post?: never;
-    /** Delete a vault */
+    /**
+     * Delete a vault
+     * @description Deletes the vault's files from storage too (E009).
+     */
     delete: operations['deleteVault'];
     options?: never;
     head?: never;
-    /** Change a vault */
+    /**
+     * Change a vault
+     * @description `default_activity_tab` (the dashboard tab, shared by all members) can be changed by any member; every other field needs vault:manage. `default_template_id` must be a template of the account.
+     */
     patch: operations['updateVault'];
     trace?: never;
   };
@@ -1380,10 +1674,16 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** List the vault's CardDAV address book subscriptions */
+    /**
+     * List the vault's CardDAV address book subscriptions
+     * @description Remote address books synchronized into this vault (I003).
+     */
     get: operations['listVaultAddressBookSubscriptions'];
     put?: never;
-    /** Subscribe the vault to a remote CardDAV address book */
+    /**
+     * Subscribe the vault to a remote CardDAV address book
+     * @description Replaces the `monica:newaddressbooksubscription` command. The server discovers the address book at `base_uri` with the credentials (DNS SRV and well-known lookup, capabilities), stores the subscription for the current user, then queues a forced first sync (J009). Discovery failure is a 422 on `base_uri`.
+     */
     post: operations['createVaultAddressBookSubscription'];
     delete?: never;
     options?: never;
@@ -1402,11 +1702,17 @@ export interface paths {
     get: operations['getVaultAddressBookSubscription'];
     put?: never;
     post?: never;
-    /** Delete a subscription */
+    /**
+     * Delete a subscription
+     * @description Contacts already imported stay in the vault.
+     */
     delete: operations['deleteVaultAddressBookSubscription'];
     options?: never;
     head?: never;
-    /** Change a subscription's credentials, direction, frequency or state */
+    /**
+     * Change a subscription's credentials, direction, frequency or state
+     * @description An inactive subscription is skipped by the hourly sync (J002).
+     */
     patch: operations['updateVaultAddressBookSubscription'];
     trace?: never;
   };
@@ -1419,7 +1725,10 @@ export interface paths {
     };
     get?: never;
     put?: never;
-    /** Queue a synchronization now */
+    /**
+     * Queue a synchronization now
+     * @description Queues SynchronizeAddressBooks (J009) on the high queue, as the `monica:updateaddressbooksubscription` command does. `force` runs a full sync instead of sync-collection.
+     */
     post: operations['syncVaultAddressBookSubscription'];
     delete?: never;
     options?: never;
@@ -1434,7 +1743,10 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** Month grid of the vault calendar (aggregate) */
+    /**
+     * Month grid of the vault calendar (aggregate)
+     * @description Aggregate read (api-design.md §12). The calendar page opens on the current month (R020); the client computes previous/next months.
+     */
     get: operations['getVaultCalendarMonth'];
     put?: never;
     post?: never;
@@ -1451,7 +1763,10 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** One day of the vault calendar */
+    /**
+     * One day of the vault calendar
+     * @description The same data as that day's cell of the month grid; `is_in_month` is true.
+     */
     get: operations['getVaultCalendarDay'];
     put?: never;
     post?: never;
@@ -1468,10 +1783,16 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** List the vault's companies with their contacts, by name */
+    /**
+     * List the vault's companies with their contacts, by name
+     * @description Feeds the companies page and the company picker of the contact's job information form (R091), which marks the contact's `company_id`.
+     */
     get: operations['listVaultCompanies'];
     put?: never;
-    /** Create a company */
+    /**
+     * Create a company
+     * @description The job information form calls this before setting the contact's job when the user types a new company name (R092 chained CreateCompany with `type` = `company`).
+     */
     post: operations['createVaultCompany'];
     delete?: never;
     options?: never;
@@ -1489,7 +1810,10 @@ export interface paths {
     /** List the vault's important date types */
     get: operations['listVaultContactImportantDateTypes'];
     put?: never;
-    /** Create an important date type */
+    /**
+     * Create an important date type
+     * @description Created types have no `internal_type` and can be deleted.
+     */
     post: operations['createVaultContactImportantDateType'];
     delete?: never;
     options?: never;
@@ -1507,7 +1831,10 @@ export interface paths {
     get?: never;
     put?: never;
     post?: never;
-    /** Delete an important date type */
+    /**
+     * Delete an important date type
+     * @description 409 when `can_be_deleted` is false (birthdate, deceased date). Dates of this type keep existing with no type.
+     */
     delete: operations['deleteVaultContactImportantDateType'];
     options?: never;
     head?: never;
@@ -1522,10 +1849,16 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** List a vault's contacts */
+    /**
+     * List a vault's contacts
+     * @description Feeds the contact list (R036, `listed=true`), the list filtered by a label (R037; the SPA sends `sort=created_at&per_page=10` to keep today's order) and the contact pickers (R210; `q`, `sort=first_name`, `per_page=5`). Absent filters don't filter: unlisted (archived) contacts are included unless `listed` is given.
+     */
     get: operations['listContacts'];
     put?: never;
-    /** Create a contact */
+    /**
+     * Create a contact
+     * @description Without `template_id` the vault's `default_template_id` is used. Sets `last_updated_at` and writes a `contact_created` feed item.
+     */
     post: operations['createContact'];
     delete?: never;
     options?: never;
@@ -1540,7 +1873,10 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** The current user's 5 most viewed contacts in the vault */
+    /**
+     * The current user's 5 most viewed contacts in the vault
+     * @description Ordered by `contact_vault_user.number_of_views` descending (X014). Shown by the contact pickers before the user types.
+     */
     get: operations['listMostConsultedContacts'];
     put?: never;
     post?: never;
@@ -1557,15 +1893,24 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** Get a contact */
+    /**
+     * Get a contact
+     * @description Supplies the contact for the edit names page (R042, with listGenders/listPronouns), the move page (R053, with the user's vaults) and the template picker (R055, with listTemplates). Doesn't count a view.
+     */
     get: operations['getContact'];
     put?: never;
     post?: never;
-    /** Delete a contact */
+    /**
+     * Delete a contact
+     * @description Deletes the contact's files (and their bytes, E009), then soft-deletes the contact. 409 when `can_be_deleted` is false (a user's own contact).
+     */
     delete: operations['deleteContact'];
     options?: never;
     head?: never;
-    /** Update a contact's names, flags or template */
+    /**
+     * Update a contact's names, flags or template
+     * @description Each field group runs today's service with its side effects (see `ContactUpdate`). Replaces the toggles R048, R051, R052 and the template change R056 with explicit values.
+     */
     patch: operations['updateContact'];
     trace?: never;
   };
@@ -1579,7 +1924,10 @@ export interface paths {
     /** List a contact's addresses */
     get: operations['listContactAddresses'];
     put?: never;
-    /** Add a new or existing vault address to a contact */
+    /**
+     * Add a new or existing vault address to a contact
+     * @description With `address_id`, links an existing address of the vault; otherwise creates the vault address from the body and links it. Composite because an address must not exist without a contact (deleting the last link deletes the address) and addresses have no vault-level endpoint. No geocoding. Writes an `address_created` feed item and sets `last_updated_at`.
+     */
     post: operations['createContactAddress'];
     delete?: never;
     options?: never;
@@ -1597,11 +1945,17 @@ export interface paths {
     get?: never;
     put?: never;
     post?: never;
-    /** Remove an address from a contact */
+    /**
+     * Remove an address from a contact
+     * @description Unlinks the address; deletes it when no other contact is linked to it. Writes an `address_destroyed` feed item and sets `last_updated_at`.
+     */
     delete: operations['deleteContactAddress'];
     options?: never;
     head?: never;
-    /** Edit an address and the contact's link to it */
+    /**
+     * Edit an address and the contact's link to it
+     * @description Address fields change the shared vault address, so every contact linked to it sees the change; `is_past_address` changes only this contact's link.
+     */
     patch: operations['updateContactAddress'];
     trace?: never;
   };
@@ -1612,12 +1966,21 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** The contact's avatar image */
+    /**
+     * The contact's avatar image
+     * @description The uploaded avatar's 300×300 `thumbnail` variant when the contact has one, else the MultiAvatar SVG generated from `first_name + ' ' + last_name`, or from a random name when `first_name` is null, as `AvatarHelper` does (X021). The URL doesn't change with the avatar, so it is served with an `ETag` and `Cache-Control: private, no-cache`.
+     */
     get: operations['getContactAvatar'];
-    /** Upload a photo as the contact's avatar */
+    /**
+     * Upload a photo as the contact's avatar
+     * @description Stores the file (type `avatar`) and sets it as the avatar in one call (api-design.md §10). The previous avatar file is deleted. Sets `last_updated_at` and writes a `changed_avatar` feed item. JPEG, PNG, GIF or WebP only.
+     */
     put: operations['setContactAvatar'];
     post?: never;
-    /** Remove the uploaded avatar */
+    /**
+     * Remove the uploaded avatar
+     * @description Deletes the avatar file; the contact falls back to the generated avatar. Sets `last_updated_at` and writes a `changed_avatar` feed item.
+     */
     delete: operations['deleteContactAvatar'];
     options?: never;
     head?: never;
@@ -1634,7 +1997,10 @@ export interface paths {
     /** List a contact's calls, latest first */
     get: operations['listContactCalls'];
     put?: never;
-    /** Log a call with a contact */
+    /**
+     * Log a call with a contact
+     * @description Sets the contact's `last_updated_at`.
+     */
     post: operations['createContactCall'];
     delete?: never;
     options?: never;
@@ -1652,11 +2018,17 @@ export interface paths {
     get?: never;
     put?: never;
     post?: never;
-    /** Delete a call */
+    /**
+     * Delete a call
+     * @description Sets the contact's `last_updated_at`.
+     */
     delete: operations['deleteContactCall'];
     options?: never;
     head?: never;
-    /** Edit a call */
+    /**
+     * Edit a call
+     * @description Sets the contact's `last_updated_at`.
+     */
     patch: operations['updateContactCall'];
     trace?: never;
   };
@@ -1667,10 +2039,16 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** List a contact's emails, phones and profiles */
+    /**
+     * List a contact's emails, phones and profiles
+     * @description The types for the form come from `listContactInformationTypes`.
+     */
     get: operations['listContactInformation'];
     put?: never;
-    /** Add an email, phone or profile to a contact */
+    /**
+     * Add an email, phone or profile to a contact
+     * @description Writes a `contact_information_created` feed item and sets `last_updated_at`.
+     */
     post: operations['createContactInformation'];
     delete?: never;
     options?: never;
@@ -1688,11 +2066,17 @@ export interface paths {
     get?: never;
     put?: never;
     post?: never;
-    /** Delete an email, phone or profile */
+    /**
+     * Delete an email, phone or profile
+     * @description Writes a `contact_information_destroyed` feed item and sets `last_updated_at`.
+     */
     delete: operations['deleteContactInformation'];
     options?: never;
     head?: never;
-    /** Edit an email, phone or profile */
+    /**
+     * Edit an email, phone or profile
+     * @description Writes a `contact_information_updated` feed item and sets `last_updated_at`.
+     */
     patch: operations['updateContactInformation'];
     trace?: never;
   };
@@ -1703,10 +2087,16 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** List a contact's documents, newest first */
+    /**
+     * List a contact's documents, newest first
+     * @description The bytes are served by `GET /vaults/{vault_id}/files/{file_id}/content`.
+     */
     get: operations['listContactDocuments'];
     put?: never;
-    /** Upload a document for a contact */
+    /**
+     * Upload a document for a contact
+     * @description Multipart upload (api-design.md §10). Stores the file as type `document`, attached to the contact. There is no storage quota.
+     */
     post: operations['uploadContactDocument'];
     delete?: never;
     options?: never;
@@ -1724,7 +2114,10 @@ export interface paths {
     get?: never;
     put?: never;
     post?: never;
-    /** Delete a document */
+    /**
+     * Delete a document
+     * @description Deletes the `files` row and the stored bytes; sets the contact's `last_updated_at`.
+     */
     delete: operations['deleteContactDocument'];
     options?: never;
     head?: never;
@@ -1738,7 +2131,10 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** A contact's activity feed, newest first */
+    /**
+     * A contact's activity feed, newest first
+     * @description Feed items written by the services (X012), ordered by `created_at` descending, 15 per page ("load previous entries" asks for the next page).
+     */
     get: operations['listContactFeedItems'];
     put?: never;
     post?: never;
@@ -1758,7 +2154,10 @@ export interface paths {
     /** List a contact's goals */
     get: operations['listContactGoals'];
     put?: never;
-    /** Add a goal to a contact */
+    /**
+     * Add a goal to a contact
+     * @description New goals are active. Writes a `goal_created` feed item and sets `last_updated_at`.
+     */
     post: operations['createContactGoal'];
     delete?: never;
     options?: never;
@@ -1773,15 +2172,24 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** Get a goal with its streaks of the last year */
+    /**
+     * Get a goal with its streaks of the last year
+     * @description Feeds the goal page (R069) and its streak calendar.
+     */
     get: operations['getContactGoal'];
     put?: never;
     post?: never;
-    /** Delete a goal and its streaks */
+    /**
+     * Delete a goal and its streaks
+     * @description Writes a `goal_destroyed` feed item and sets `last_updated_at`.
+     */
     delete: operations['deleteContactGoal'];
     options?: never;
     head?: never;
-    /** Rename a goal */
+    /**
+     * Rename a goal
+     * @description Writes a `goal_updated` feed item and sets `last_updated_at`.
+     */
     patch: operations['updateContactGoal'];
     trace?: never;
   };
@@ -1793,10 +2201,16 @@ export interface paths {
       cookie?: never;
     };
     get?: never;
-    /** Mark a day as done for a goal */
+    /**
+     * Mark a day as done for a goal
+     * @description Idempotent; replaces the R072 toggle together with `deleteContactGoalStreak`. Sets `last_updated_at`. Returns the goal so the module can redraw its streak stats.
+     */
     put: operations['setContactGoalStreak'];
     post?: never;
-    /** Unmark a day for a goal */
+    /**
+     * Unmark a day for a goal
+     * @description Idempotent. Sets `last_updated_at`. Returns 200 with the goal rather than 204, so the module can redraw its streak stats in one call as R072 does today.
+     */
     delete: operations['deleteContactGoalStreak'];
     options?: never;
     head?: never;
@@ -1813,7 +2227,10 @@ export interface paths {
     /** List the groups a contact belongs to */
     get: operations['listContactGroups'];
     put?: never;
-    /** Add a contact to a group, with an optional role */
+    /**
+     * Add a contact to a group, with an optional role
+     * @description To add the contact to a new group, call `createVaultGroup` first (R115). If the contact is already a member, its role is replaced. Touches the group, sets the contact's `last_updated_at` and writes an `added_to_group` feed item.
+     */
     post: operations['addContactToGroup'];
     delete?: never;
     options?: never;
@@ -1831,7 +2248,10 @@ export interface paths {
     get?: never;
     put?: never;
     post?: never;
-    /** Remove a contact from a group */
+    /**
+     * Remove a contact from a group
+     * @description Done synchronously (today a queued job). Touches the group, sets the contact's `last_updated_at` and writes a `removed_from_group` feed item.
+     */
     delete: operations['removeContactFromGroup'];
     options?: never;
     head?: never;
@@ -1845,10 +2265,16 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** List a contact's important dates */
+    /**
+     * List a contact's important dates
+     * @description Feeds the important dates page (R061) and module, ordered by id. The page's type dropdown comes from `listVaultContactImportantDateTypes`.
+     */
     get: operations['listContactImportantDates'];
     put?: never;
-    /** Add an important date to a contact */
+    /**
+     * Add an important date to a contact
+     * @description Also sets the contact's `last_updated_at` and writes an `important_date_created` feed item (X012, X013). The form's "Create a reminder" option is a second call, `createContactReminder`, with the same label and date parts, `type` `recurring_year` or `one_time` and `frequency_number` 1.
+     */
     post: operations['createContactImportantDate'];
     delete?: never;
     options?: never;
@@ -1866,11 +2292,17 @@ export interface paths {
     get?: never;
     put?: never;
     post?: never;
-    /** Delete an important date */
+    /**
+     * Delete an important date
+     * @description Soft-deletes the row (kept for CalDAV sync) and writes an `important_date_destroyed` feed item. Reminders created alongside are kept.
+     */
     delete: operations['deleteContactImportantDate'];
     options?: never;
     head?: never;
-    /** Edit an important date */
+    /**
+     * Edit an important date
+     * @description Writes an `important_date_updated` feed item and sets `last_updated_at`.
+     */
     patch: operations['updateContactImportantDate'];
     trace?: never;
   };
@@ -1882,10 +2314,16 @@ export interface paths {
       cookie?: never;
     };
     get?: never;
-    /** Set a contact's company and job position */
+    /**
+     * Set a contact's company and job position
+     * @description A new company typed in the form is `createVaultCompany` first, then this call with its id. Writes a `job_information_updated` feed item and sets `last_updated_at`.
+     */
     put: operations['setContactJobInformation'];
     post?: never;
-    /** Clear a contact's company and job position */
+    /**
+     * Clear a contact's company and job position
+     * @description The company stays in the vault. Writes a `job_information_updated` feed item.
+     */
     delete: operations['deleteContactJobInformation'];
     options?: never;
     head?: never;
@@ -1899,7 +2337,10 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** List the labels assigned to a contact */
+    /**
+     * List the labels assigned to a contact
+     * @description The vault's labels (for the picker) come from `listVaultLabels`.
+     */
     get: operations['listContactLabels'];
     put?: never;
     post?: never;
@@ -1917,10 +2358,16 @@ export interface paths {
       cookie?: never;
     };
     get?: never;
-    /** Assign a vault label to a contact */
+    /**
+     * Assign a vault label to a contact
+     * @description Idempotent. Writes a `label_assigned` feed item and sets `last_updated_at`. R074 (type a new name in the module) becomes `createVaultLabel` with `bg_color` `bg-neutral-200` and `text_color` `text-neutral-800`, then this call.
+     */
     put: operations['assignContactLabel'];
     post?: never;
-    /** Remove a label from a contact */
+    /**
+     * Remove a label from a contact
+     * @description The label stays in the vault. Writes a `label_removed` feed item and sets `last_updated_at`.
+     */
     delete: operations['unassignContactLabel'];
     options?: never;
     head?: never;
@@ -1937,7 +2384,10 @@ export interface paths {
     /** List the loans a contact is a loaner or loanee in */
     get: operations['listContactLoans'];
     put?: never;
-    /** Record a loan */
+    /**
+     * Record a loan
+     * @description The loan belongs to the vault and links every loaner to every loanee (`contact_loan`). The contact of the path must be one of them. Sets `last_updated_at`.
+     */
     post: operations['createContactLoan'];
     delete?: never;
     options?: never;
@@ -1955,11 +2405,17 @@ export interface paths {
     get?: never;
     put?: never;
     post?: never;
-    /** Delete a loan */
+    /**
+     * Delete a loan
+     * @description Deletes it for every contact involved. Sets `last_updated_at`.
+     */
     delete: operations['deleteContactLoan'];
     options?: never;
     head?: never;
-    /** Edit a loan, or mark it settled or unsettled */
+    /**
+     * Edit a loan, or mark it settled or unsettled
+     * @description Sending `loaner_ids`/`loanee_ids` replaces the links. Changing `settled` replaces the R089 toggle and sets `settled_at` to now. Sets `last_updated_at`.
+     */
     patch: operations['updateContactLoan'];
     trace?: never;
   };
@@ -1972,7 +2428,10 @@ export interface paths {
     };
     get?: never;
     put?: never;
-    /** Record a mood rating for a contact */
+    /**
+     * Record a mood rating for a contact
+     * @description Used by the vault dashboard for the user's own contact. Sets the contact's `last_updated_at` and writes a `mood_tracking_event_added` feed item.
+     */
     post: operations['createContactMoodTrackingEvent'];
     delete?: never;
     options?: never;
@@ -1989,7 +2448,10 @@ export interface paths {
     };
     get?: never;
     put?: never;
-    /** Move a contact to another vault of the account */
+    /**
+     * Move a contact to another vault of the account
+     * @description Needs edit rights in both vaults (403 otherwise). The contact's company moves along when it has no other contact; otherwise it is copied into the target vault. Sets `last_updated_at`.
+     */
     post: operations['moveContact'];
     delete?: never;
     options?: never;
@@ -2004,10 +2466,16 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** List a contact's notes, newest first */
+    /**
+     * List a contact's notes, newest first
+     * @description Feeds the notes page (R065, 10 per page) and the notes module of the contact page, which shows the first 3 (`per_page=3`).
+     */
     get: operations['listContactNotes'];
     put?: never;
-    /** Add a note to a contact */
+    /**
+     * Add a note to a contact
+     * @description Also sets the contact's `last_updated_at` and writes a `note_created` feed item (X012, X013).
+     */
     post: operations['createContactNote'];
     delete?: never;
     options?: never;
@@ -2040,7 +2508,10 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** Everything the contact page shows (aggregate, api-design.md §12) */
+    /**
+     * Everything the contact page shows (aggregate, api-design.md §12)
+     * @description Has no side effect; the SPA calls `recordContactView` when it opens the page. When the contact has no template, `header_modules`, `template_pages` and `modules` are empty and the SPA shows the template picker (R055).
+     */
     get: operations['getContactPage'];
     put?: never;
     post?: never;
@@ -2060,7 +2531,10 @@ export interface paths {
     /** List a contact's pets */
     get: operations['listContactPets'];
     put?: never;
-    /** Add a pet to a contact */
+    /**
+     * Add a pet to a contact
+     * @description Sets the contact's `last_updated_at` and writes a `pet_created` feed item.
+     */
     post: operations['createContactPet'];
     delete?: never;
     options?: never;
@@ -2078,11 +2552,17 @@ export interface paths {
     get?: never;
     put?: never;
     post?: never;
-    /** Delete a pet */
+    /**
+     * Delete a pet
+     * @description Sets the contact's `last_updated_at` and writes a `pet_destroyed` feed item.
+     */
     delete: operations['deleteContactPet'];
     options?: never;
     head?: never;
-    /** Edit a pet */
+    /**
+     * Edit a pet
+     * @description Sets the contact's `last_updated_at` and writes a `pet_updated` feed item.
+     */
     patch: operations['updateContactPet'];
     trace?: never;
   };
@@ -2093,10 +2573,16 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** List a contact's photos, newest first */
+    /**
+     * List a contact's photos, newest first
+     * @description Feeds the photos page (R103, 30 per page); the contact's name there comes from `getContact`. Images are served by `GET /vaults/{vault_id}/files/{file_id}/content?variant=thumbnail`.
+     */
     get: operations['listContactPhotos'];
     put?: never;
-    /** Upload a photo for a contact */
+    /**
+     * Upload a photo for a contact
+     * @description Multipart upload (api-design.md §10). JPEG, PNG, GIF or WebP only (422 otherwise). Stores the file as type `photo`, attached to the contact. There is no storage quota.
+     */
     post: operations['uploadContactPhoto'];
     delete?: never;
     options?: never;
@@ -2111,11 +2597,17 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** Get one photo */
+    /**
+     * Get one photo
+     * @description Feeds the photo page (R104); the contact's name there comes from `getContact`.
+     */
     get: operations['getContactPhoto'];
     put?: never;
     post?: never;
-    /** Delete a photo */
+    /**
+     * Delete a photo
+     * @description Deletes the `files` row, the stored bytes and cached thumbnails; sets the contact's `last_updated_at`.
+     */
     delete: operations['deleteContactPhoto'];
     options?: never;
     head?: never;
@@ -2129,7 +2621,10 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** List a contact's quick facts */
+    /**
+     * List a contact's quick facts
+     * @description The quick facts block loads one template's facts at a time (R046).
+     */
     get: operations['listContactQuickFacts'];
     put?: never;
     /** Add a quick fact */
@@ -2165,10 +2660,16 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** List a contact's relationships, in both directions */
+    /**
+     * List a contact's relationships, in both directions
+     * @description Relationships whose other contact is deleted are left out.
+     */
     get: operations['listContactRelationships'];
     put?: never;
-    /** Set a relationship with an existing or a new contact */
+    /**
+     * Set a relationship with an existing or a new contact
+     * @description Composite: with `new_contact`, the other contact is created (with a `contact_created` feed item) in the same transaction as the relationship, because a contact created with `listed: false` and no relationship would be an invisible orphan. If the two contacts already have a relationship in the same direction, its type is replaced. Sets the contact's `last_updated_at`.
+     */
     post: operations['createContactRelationship'];
     delete?: never;
     options?: never;
@@ -2186,7 +2687,10 @@ export interface paths {
     get?: never;
     put?: never;
     post?: never;
-    /** Remove a relationship */
+    /**
+     * Remove a relationship
+     * @description Today `PUT …/relationships/{id}` (R097). Removes every relationship between the two contacts in both directions, then deletes either contact if it is unlisted (`listed: false`). Sets the contact's `last_updated_at`.
+     */
     delete: operations['deleteContactRelationship'];
     options?: never;
     head?: never;
@@ -2201,7 +2705,10 @@ export interface paths {
       cookie?: never;
     };
     get?: never;
-    /** Set or clear a contact's religion */
+    /**
+     * Set or clear a contact's religion
+     * @description Writes a `religion_updated` feed item and sets `last_updated_at`.
+     */
     put: operations['setContactReligion'];
     post?: never;
     delete?: never;
@@ -2220,7 +2727,10 @@ export interface paths {
     /** List a contact's reminders */
     get: operations['listContactReminders'];
     put?: never;
-    /** Add a reminder to a contact */
+    /**
+     * Add a reminder to a contact
+     * @description Schedules the reminder on the notification channels of every user of the vault (`contact_reminder_scheduled`) and sets `last_updated_at`.
+     */
     post: operations['createContactReminder'];
     delete?: never;
     options?: never;
@@ -2238,11 +2748,17 @@ export interface paths {
     get?: never;
     put?: never;
     post?: never;
-    /** Delete a reminder */
+    /**
+     * Delete a reminder
+     * @description Its scheduled notifications go with it.
+     */
     delete: operations['deleteContactReminder'];
     options?: never;
     head?: never;
-    /** Edit a reminder */
+    /**
+     * Edit a reminder
+     * @description Drops the reminder's scheduled notifications and schedules it again for every user of the vault.
+     */
     patch: operations['updateContactReminder'];
     trace?: never;
   };
@@ -2253,10 +2769,16 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** List a contact's open or completed tasks */
+    /**
+     * List a contact's open or completed tasks
+     * @description Open tasks are ordered by `id` descending; completed tasks (`completed=true`, R107) by `completed_at` descending. Not paginated.
+     */
     get: operations['listContactTasks'];
     put?: never;
-    /** Add a task to a contact */
+    /**
+     * Add a task to a contact
+     * @description Sets the contact's `last_updated_at`.
+     */
     post: operations['createContactTask'];
     delete?: never;
     options?: never;
@@ -2274,11 +2796,17 @@ export interface paths {
     get?: never;
     put?: never;
     post?: never;
-    /** Delete a task */
+    /**
+     * Delete a task
+     * @description Soft delete (`deleted_at`, for CalDAV sync); sets the contact's `last_updated_at`.
+     */
     delete: operations['deleteContactTask'];
     options?: never;
     head?: never;
-    /** Edit a task or mark it (un)completed */
+    /**
+     * Edit a task or mark it (un)completed
+     * @description Replaces the edit (R109) and toggle (R110) routes, also used by the vault task pages. When `completed` changes, `completed_at` is set to the current time, or cleared when un-completing (Q6). Sets the contact's `last_updated_at`.
+     */
     patch: operations['updateContactTask'];
     trace?: never;
   };
@@ -2289,10 +2817,16 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** List the timeline events a contact takes part in */
+    /**
+     * List the timeline events a contact takes part in
+     * @description Feeds the life events module of the contact page and, for the user's own contact, of the vault dashboard. 15 per page.
+     */
     get: operations['listContactTimelineEvents'];
     put?: never;
-    /** Start a timeline event with its first life event */
+    /**
+     * Start a timeline event with its first life event
+     * @description Composite: a timeline event never exists without a life event (deleting the last life event deletes it), so both are created in one transaction. `started_at` is the life event's `happened_at`. The contact in the path is always a participant; every participant's `last_updated_at` is set.
+     */
     post: operations['createContactTimelineEvent'];
     delete?: never;
     options?: never;
@@ -2310,7 +2844,10 @@ export interface paths {
     get?: never;
     put?: never;
     post?: never;
-    /** Delete a timeline event and its life events */
+    /**
+     * Delete a timeline event and its life events
+     * @description Deletes it for every participant.
+     */
     delete: operations['deleteContactTimelineEvent'];
     options?: never;
     head?: never;
@@ -2327,7 +2864,10 @@ export interface paths {
     };
     get?: never;
     put?: never;
-    /** Add a life event to a timeline event */
+    /**
+     * Add a life event to a timeline event
+     * @description The contact in the path is always a participant. Participants are also added to the timeline event's participants; every participant's `last_updated_at` is set.
+     */
     post: operations['createContactLifeEvent'];
     delete?: never;
     options?: never;
@@ -2345,11 +2885,17 @@ export interface paths {
     get?: never;
     put?: never;
     post?: never;
-    /** Delete a life event */
+    /**
+     * Delete a life event
+     * @description Deleting the timeline event's last life event also deletes the timeline event.
+     */
     delete: operations['deleteContactLifeEvent'];
     options?: never;
     head?: never;
-    /** Edit, collapse or expand a life event */
+    /**
+     * Edit, collapse or expand a life event
+     * @description Replaces the edit (R122) and toggle (R123) routes. `participant_ids`, when sent, replaces the life event's participants (the contact in the path is always kept); participants are added to, never removed from, the timeline event. Every participant's `last_updated_at` is set when anything other than `collapsed` changes.
+     */
     patch: operations['updateContactLifeEvent'];
     trace?: never;
   };
@@ -2360,7 +2906,10 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** Download the contact as a vCard */
+    /**
+     * Download the contact as a vCard
+     * @description Also refreshes the cached `contacts.vcard` (without touching `updated_at`), as `ExportVCard` does today.
+     */
     get: operations['getContactVCard'];
     put?: never;
     post?: never;
@@ -2379,7 +2928,10 @@ export interface paths {
     };
     get?: never;
     put?: never;
-    /** Count one view of a contact by the current user */
+    /**
+     * Count one view of a contact by the current user
+     * @description Increments `contact_vault_user.number_of_views`, which orders `listMostConsultedContacts`. Today R041 does this on every page load; the SPA calls it when it opens the contact page. Not counted for a contact without a template, as today.
+     */
     post: operations['recordContactView'];
     delete?: never;
     options?: never;
@@ -2394,7 +2946,10 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** Everything the vault dashboard shows (aggregate) */
+    /**
+     * Everything the vault dashboard shows (aggregate)
+     * @description Aggregate read (api-design.md §12). The activity tab's feed is paged separately with listVaultFeed. Life events, life metrics and mood tracking are those of the user's own contact in the vault.
+     */
     get: operations['getVaultDashboard'];
     put?: never;
     post?: never;
@@ -2411,7 +2966,10 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** Feed of every contact of the vault, newest first */
+    /**
+     * Feed of every contact of the vault, newest first
+     * @description The dashboard's activity tab, 15 per page.
+     */
     get: operations['listVaultFeed'];
     put?: never;
     post?: never;
@@ -2428,7 +2986,10 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** List the vault's files, newest first */
+    /**
+     * List the vault's files, newest first
+     * @description Feeds the files page and its photos/documents/avatars tabs. `counts` is the number of files of each type in the vault, whatever the filter. Uploads go to the owning resource (api-design.md §10).
+     */
     get: operations['listVaultFiles'];
     put?: never;
     post?: never;
@@ -2448,7 +3009,10 @@ export interface paths {
     get?: never;
     put?: never;
     post?: never;
-    /** Delete a file */
+    /**
+     * Delete a file
+     * @description Deletes the stored bytes and cached variants (E009). When the file belongs to a contact, sets the contact's `last_updated_at` (X013).
+     */
     delete: operations['deleteVaultFile'];
     options?: never;
     head?: never;
@@ -2462,7 +3026,10 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** Download a file's bytes */
+    /**
+     * Download a file's bytes
+     * @description Serves the stored file (api-design.md §10). `thumbnail` is a 300×300 centre crop of an image, generated on first request and cached on disk. Range requests are supported for `original`; `If-None-Match` with the current ETag gives 304.
+     */
     get: operations['getVaultFileContent'];
     put?: never;
     post?: never;
@@ -2479,10 +3046,16 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** List the vault's groups with their members */
+    /**
+     * List the vault's groups with their members
+     * @description Ordered by `name` (collation-aware). Not paginated.
+     */
     get: operations['listVaultGroups'];
     put?: never;
-    /** Create a group */
+    /**
+     * Create a group
+     * @description The contact page's "+ create a group" choice (R115) is this call followed by `addContactToGroup`; an empty group left by a failed second call is visible and deletable, so no composite call is needed.
+     */
     post: operations['createVaultGroup'];
     delete?: never;
     options?: never;
@@ -2497,11 +3070,17 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** Get a group with its members bucketed by role */
+    /**
+     * Get a group with its members bucketed by role
+     * @description Feeds the group page (R127) and the group edit page (R128), which also needs `listGroupTypes`.
+     */
     get: operations['getVaultGroup'];
     put?: never;
     post?: never;
-    /** Delete a group */
+    /**
+     * Delete a group
+     * @description Soft delete (`deleted_at`), so CardDAV sync can report it. Done synchronously.
+     */
     delete: operations['deleteVaultGroup'];
     options?: never;
     head?: never;
@@ -2516,7 +3095,10 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** List the vault's journals, by name */
+    /**
+     * List the vault's journals, by name
+     * @description Not paginated. Sorted by `name` with the request locale's collation.
+     */
     get: operations['listJournals'];
     put?: never;
     /** Create a journal */
@@ -2534,11 +3116,17 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** Get a journal */
+    /**
+     * Get a journal
+     * @description Feeds the journal edit page (R137) and the journal header of the "choose a post template" page (R140, templates from `listPostTemplates`), the photos, slices and metrics pages.
+     */
     get: operations['getJournal'];
     put?: never;
     post?: never;
-    /** Delete a journal */
+    /**
+     * Delete a journal
+     * @description Its posts (with sections, tags, contacts and metrics), slices of life and journal metrics go with it by cascade. The `files` rows of the posts' photos and of slice covers are deleted too, with their bytes (Q7).
+     */
     delete: operations['deleteJournal'];
     options?: never;
     head?: never;
@@ -2553,7 +3141,10 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** List the journal's metrics, by label */
+    /**
+     * List the journal's metrics, by label
+     * @description Not paginated. Sorted by `label` with the request locale's collation.
+     */
     get: operations['listJournalMetrics'];
     put?: never;
     /** Create a journal metric */
@@ -2574,7 +3165,10 @@ export interface paths {
     get?: never;
     put?: never;
     post?: never;
-    /** Delete a journal metric */
+    /**
+     * Delete a journal metric
+     * @description Its values on every post (`post_metrics`) are deleted by cascade.
+     */
     delete: operations['deleteJournalMetric'];
     options?: never;
     head?: never;
@@ -2588,7 +3182,10 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** Journal page aggregate for one year */
+    /**
+     * Journal page aggregate for one year
+     * @description Everything the journal page shows (api-design.md §12): the journal, the posts of `year` grouped by month, the years that have posts, the tags used in the journal and its slices of life. The month heat-map colour is derived by the client from `months[].post_count`.
+     */
     get: operations['getJournalOverview'];
     put?: never;
     post?: never;
@@ -2605,7 +3202,10 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** List every photo of the journal's posts */
+    /**
+     * List every photo of the journal's posts
+     * @description Not paginated, as the page shows them all today. Ordered by the post's `written_at` descending, then by file id. The journal header comes from `getJournal`.
+     */
     get: operations['listJournalPhotos'];
     put?: never;
     post?: never;
@@ -2624,7 +3224,10 @@ export interface paths {
     };
     get?: never;
     put?: never;
-    /** Create a post from a post template */
+    /**
+     * Create a post from a post template
+     * @description Replaces today's `GET posts/template/{template}`. Creates an unpublished draft with one empty section per template section (same `position`; `label` copied from the template section, translated in the request locale when it only has a translation key). The client then opens the edit page.
+     */
     post: operations['createJournalPost'];
     delete?: never;
     options?: never;
@@ -2639,15 +3242,24 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** Get a post with everything its show and edit pages need */
+    /**
+     * Get a post with everything its show and edit pages need
+     * @description Has no side effect; the show page also calls `recordJournalPostView`. The edit page additionally uses `listJournalSlices` and `listVaultTags`.
+     */
     get: operations['getJournalPost'];
     put?: never;
     post?: never;
-    /** Delete a post */
+    /**
+     * Delete a post
+     * @description Also deletes the post's photo files (bytes included, api-design.md §10).
+     */
     delete: operations['deleteJournalPost'];
     options?: never;
     head?: never;
-    /** Edit a post's title, date or section contents */
+    /**
+     * Edit a post's title, date or section contents
+     * @description The edit page autosaves through this call. Mentioned contacts are changed with `addJournalPostContact` / `removeJournalPostContact`, tags, slice and metrics with their own endpoints. The response carries the recomputed `word_count` and `time_to_read_in_minute`.
+     */
     patch: operations['updateJournalPost'];
     trace?: never;
   };
@@ -2659,10 +3271,16 @@ export interface paths {
       cookie?: never;
     };
     get?: never;
-    /** Mention a contact in a post */
+    /**
+     * Mention a contact in a post
+     * @description Idempotent. When the contact wasn't mentioned yet, writes an `added_to_post` feed item on the contact and sets its `last_updated_at` (X012, X013). The contact must be in the vault.
+     */
     put: operations['addJournalPostContact'];
     post?: never;
-    /** Stop mentioning a contact in a post */
+    /**
+     * Stop mentioning a contact in a post
+     * @description Writes a `removed_from_post` feed item on the contact and sets its `last_updated_at`. 404 when the contact isn't mentioned in the post.
+     */
     delete: operations['removeJournalPostContact'];
     options?: never;
     head?: never;
@@ -2712,7 +3330,10 @@ export interface paths {
     };
     get?: never;
     put?: never;
-    /** Upload a photo to a post */
+    /**
+     * Upload a photo to a post
+     * @description Multipart upload (api-design.md §10). Stores a `files` row of type `photo` attached to the post. JPEG, PNG, GIF or WebP only.
+     */
     post: operations['uploadJournalPostPhoto'];
     delete?: never;
     options?: never;
@@ -2730,7 +3351,10 @@ export interface paths {
     get?: never;
     put?: never;
     post?: never;
-    /** Delete a post photo */
+    /**
+     * Delete a post photo
+     * @description Deletes the file and its bytes. 404 unless the file is a photo of this post.
+     */
     delete: operations['deleteJournalPostPhoto'];
     options?: never;
     head?: never;
@@ -2745,10 +3369,16 @@ export interface paths {
       cookie?: never;
     };
     get?: never;
-    /** Put the post in a slice of life */
+    /**
+     * Put the post in a slice of life
+     * @description Replaces any previous slice. The slice must belong to the journal.
+     */
     put: operations['setJournalPostSlice'];
     post?: never;
-    /** Take the post out of its slice of life */
+    /**
+     * Take the post out of its slice of life
+     * @description Sets `slice_of_life_id` to null; no-op when it already is.
+     */
     delete: operations['clearJournalPostSlice'];
     options?: never;
     head?: never;
@@ -2764,7 +3394,10 @@ export interface paths {
     };
     get?: never;
     put?: never;
-    /** Create a vault tag and assign it to the post */
+    /**
+     * Create a vault tag and assign it to the post
+     * @description Always creates a new tag in the vault (as today; the page only offers this when no existing tag matches the search). Composite because a vault editor may create tags here, while the vault settings tag endpoint needs `vault:manage`.
+     */
     post: operations['createJournalPostTag'];
     delete?: never;
     options?: never;
@@ -2780,10 +3413,16 @@ export interface paths {
       cookie?: never;
     };
     get?: never;
-    /** Assign an existing vault tag to the post */
+    /**
+     * Assign an existing vault tag to the post
+     * @description Idempotent. The tag must belong to the vault.
+     */
     put: operations['assignJournalPostTag'];
     post?: never;
-    /** Remove a tag from the post */
+    /**
+     * Remove a tag from the post
+     * @description The tag itself stays in the vault.
+     */
     delete: operations['removeJournalPostTag'];
     options?: never;
     head?: never;
@@ -2799,7 +3438,10 @@ export interface paths {
     };
     get?: never;
     put?: never;
-    /** Count one read of a post */
+    /**
+     * Count one read of a post
+     * @description Increments `view_count`. Today R142 does this on every show-page load; the SPA calls it when it opens the show page (not the edit page).
+     */
     post: operations['recordJournalPostView'];
     delete?: never;
     options?: never;
@@ -2814,7 +3456,10 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** List the journal's slices of life, by name */
+    /**
+     * List the journal's slices of life, by name
+     * @description Not paginated. Sorted by `name` with the request locale's collation. Also the slice picker of the post edit page.
+     */
     get: operations['listJournalSlices'];
     put?: never;
     /** Create a slice of life */
@@ -2832,11 +3477,17 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** Get a slice of life with its posts and the contacts they mention */
+    /**
+     * Get a slice of life with its posts and the contacts they mention
+     * @description Feeds the slice page (R157) and its edit form (R158).
+     */
     get: operations['getJournalSlice'];
     put?: never;
     post?: never;
-    /** Delete a slice of life */
+    /**
+     * Delete a slice of life
+     * @description Its posts stay in the journal with `slice_of_life_id` set to null. The cover image's `files` row is deleted, with its bytes (Q7).
+     */
     delete: operations['deleteJournalSlice'];
     options?: never;
     head?: never;
@@ -2852,10 +3503,16 @@ export interface paths {
       cookie?: never;
     };
     get?: never;
-    /** Upload a slice of life's cover image */
+    /**
+     * Upload a slice of life's cover image
+     * @description Multipart upload (api-design.md §10); JPEG, PNG, GIF or WebP. Stores a `files` row of type `photo` and sets `file_cover_image_id`. A previous cover's `files` row is deleted, with its bytes (Q7).
+     */
     put: operations['setJournalSliceCover'];
     post?: never;
-    /** Remove a slice of life's cover image */
+    /**
+     * Remove a slice of life's cover image
+     * @description Deletes the cover file (and its bytes) and clears `file_cover_image_id`.
+     */
     delete: operations['deleteJournalSliceCover'];
     options?: never;
     head?: never;
@@ -2872,7 +3529,10 @@ export interface paths {
     /** List the vault's labels, by name */
     get: operations['listVaultLabels'];
     put?: never;
-    /** Create a label */
+    /**
+     * Create a label
+     * @description Editors can create labels (the contact page creates one before assigning it, R074). `slug` is derived from `name`.
+     */
     post: operations['createVaultLabel'];
     delete?: never;
     options?: never;
@@ -2890,11 +3550,17 @@ export interface paths {
     get?: never;
     put?: never;
     post?: never;
-    /** Delete a label */
+    /**
+     * Delete a label
+     * @description Removes it from every contact.
+     */
     delete: operations['deleteVaultLabel'];
     options?: never;
     head?: never;
-    /** Edit a label */
+    /**
+     * Edit a label
+     * @description Recomputes `slug` when `name` changes.
+     */
     patch: operations['updateVaultLabel'];
     trace?: never;
   };
@@ -2908,7 +3574,10 @@ export interface paths {
     /** List the vault's life event categories with their types */
     get: operations['listVaultLifeEventCategories'];
     put?: never;
-    /** Create a life event category */
+    /**
+     * Create a life event category
+     * @description Placed after the last one; `can_be_deleted` is true.
+     */
     post: operations['createVaultLifeEventCategory'];
     delete?: never;
     options?: never;
@@ -2926,11 +3595,17 @@ export interface paths {
     get?: never;
     put?: never;
     post?: never;
-    /** Delete a life event category */
+    /**
+     * Delete a life event category
+     * @description 409 when `can_be_deleted` is false. Deletes its types and the life events that used them.
+     */
     delete: operations['deleteVaultLifeEventCategory'];
     options?: never;
     head?: never;
-    /** Rename or move a life event category */
+    /**
+     * Rename or move a life event category
+     * @description Changing `position` shifts the siblings in between.
+     */
     patch: operations['updateVaultLifeEventCategory'];
     trace?: never;
   };
@@ -2943,7 +3618,10 @@ export interface paths {
     };
     get?: never;
     put?: never;
-    /** Add a life event type to a category */
+    /**
+     * Add a life event type to a category
+     * @description Placed after the category's last type; `can_be_deleted` is true.
+     */
     post: operations['createVaultLifeEventType'];
     delete?: never;
     options?: never;
@@ -2961,11 +3639,17 @@ export interface paths {
     get?: never;
     put?: never;
     post?: never;
-    /** Delete a life event type */
+    /**
+     * Delete a life event type
+     * @description 409 when `can_be_deleted` is false. Deletes the life events of this type.
+     */
     delete: operations['deleteVaultLifeEventType'];
     options?: never;
     head?: never;
-    /** Rename or move a life event type within its category */
+    /**
+     * Rename or move a life event type within its category
+     * @description Changing `position` shifts the siblings in between.
+     */
     patch: operations['updateVaultLifeEventType'];
     trace?: never;
   };
@@ -2976,7 +3660,10 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** The vault's life metrics with the user's counts */
+    /**
+     * The vault's life metrics with the user's counts
+     * @description Same objects as the dashboard's `life_metrics`, for any year.
+     */
     get: operations['listVaultLifeMetrics'];
     put?: never;
     /** Track a new life metric */
@@ -3014,7 +3701,10 @@ export interface paths {
     };
     get?: never;
     put?: never;
-    /** Record one event of a life metric now */
+    /**
+     * Record one event of a life metric now
+     * @description Adds a `contact_life_metric` row for the user's own contact in the vault.
+     */
     post: operations['incrementVaultLifeMetric'];
     delete?: never;
     options?: never;
@@ -3029,7 +3719,10 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** Account users who could be added */
+    /**
+     * Account users who could be added
+     * @description Users of the account who are not members of the vault yet.
+     */
     get: operations['listVaultMemberCandidates'];
     put?: never;
     post?: never;
@@ -3049,7 +3742,10 @@ export interface paths {
     /** The vault's members */
     get: operations['listVaultMembers'];
     put?: never;
-    /** Give an account user access to the vault */
+    /**
+     * Give an account user access to the vault
+     * @description Creates the user's own contact in the vault (with the vault's default template) and schedules the vault's contact reminders for the user (one-time reminders only if never triggered). Adding yourself or an existing member is a 409.
+     */
     post: operations['addVaultMember'];
     delete?: never;
     options?: never;
@@ -3067,11 +3763,17 @@ export interface paths {
     get?: never;
     put?: never;
     post?: never;
-    /** Remove a member */
+    /**
+     * Remove a member
+     * @description Deletes the user's own contact in the vault (which removes the `user_vault` row) and the user's scheduled reminders for this vault's contacts. Removing yourself is a 409.
+     */
     delete: operations['removeVaultMember'];
     options?: never;
     head?: never;
-    /** Change a member's permission */
+    /**
+     * Change a member's permission
+     * @description Also needs the author to be account administrator (ChangeVaultAccess). Changing your own permission is a 409.
+     */
     patch: operations['updateVaultMember'];
     trace?: never;
   };
@@ -3085,7 +3787,10 @@ export interface paths {
     /** List the vault's mood tracking parameters, by position */
     get: operations['listVaultMoodTrackingParameters'];
     put?: never;
-    /** Create a mood tracking parameter */
+    /**
+     * Create a mood tracking parameter
+     * @description Placed after the last one.
+     */
     post: operations['createVaultMoodTrackingParameter'];
     delete?: never;
     options?: never;
@@ -3103,11 +3808,17 @@ export interface paths {
     get?: never;
     put?: never;
     post?: never;
-    /** Delete a mood tracking parameter */
+    /**
+     * Delete a mood tracking parameter
+     * @description Deletes the mood tracking events that used it.
+     */
     delete: operations['deleteVaultMoodTrackingParameter'];
     options?: never;
     head?: never;
-    /** Edit or move a mood tracking parameter */
+    /**
+     * Edit or move a mood tracking parameter
+     * @description Changing `position` shifts the siblings in between.
+     */
     patch: operations['updateVaultMoodTrackingParameter'];
     trace?: never;
   };
@@ -3121,7 +3832,10 @@ export interface paths {
     /** List the vault's quick fact templates, by position */
     get: operations['listVaultQuickFactTemplates'];
     put?: never;
-    /** Create a quick fact template */
+    /**
+     * Create a quick fact template
+     * @description Placed after the last one.
+     */
     post: operations['createVaultQuickFactTemplate'];
     delete?: never;
     options?: never;
@@ -3139,11 +3853,17 @@ export interface paths {
     get?: never;
     put?: never;
     post?: never;
-    /** Delete a quick fact template */
+    /**
+     * Delete a quick fact template
+     * @description Deletes the contacts' quick facts of this template.
+     */
     delete: operations['deleteVaultQuickFactTemplate'];
     options?: never;
     head?: never;
-    /** Rename or move a quick fact template */
+    /**
+     * Rename or move a quick fact template
+     * @description Changing `position` shifts the siblings in between.
+     */
     patch: operations['updateVaultQuickFactTemplate'];
     trace?: never;
   };
@@ -3154,7 +3874,10 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** Reminders scheduled in the next 12 months, by month */
+    /**
+     * Reminders scheduled in the next 12 months, by month
+     * @description Untriggered `contact_reminder_scheduled` rows of the vault members' notification channels for the vault's contacts, scheduled up to 365 days from now, grouped into 12 months starting with the current one. A reminder sent to several channels appears once per month.
+     */
     get: operations['listVaultReminders'];
     put?: never;
     post?: never;
@@ -3171,7 +3894,10 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** Cities and countries of the vault's addresses */
+    /**
+     * Cities and countries of the vault's addresses
+     * @description Distinct non-null `city` and `country` values, compared case-insensitively, with the number of contacts living there. The client upper-cases the first letter as today.
+     */
     get: operations['getVaultAddressReport'];
     put?: never;
     post?: never;
@@ -3188,7 +3914,10 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** Addresses in one city, with their contacts */
+    /**
+     * Addresses in one city, with their contacts
+     * @description Addresses whose `city` matches case-insensitively. The Wikipedia panel of today's page is not part of this response (open question Q1).
+     */
     get: operations['getVaultCityAddressReport'];
     put?: never;
     post?: never;
@@ -3205,7 +3934,10 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** Addresses in one country, with their contacts */
+    /**
+     * Addresses in one country, with their contacts
+     * @description Addresses whose `country` matches case-insensitively. The Wikipedia panel of today's page is not part of this response (open question Q1).
+     */
     get: operations['getVaultCountryAddressReport'];
     put?: never;
     post?: never;
@@ -3222,7 +3954,10 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** Important dates of the next 12 months, by month */
+    /**
+     * Important dates of the next 12 months, by month
+     * @description Every important date of the vault's contacts whose `month` falls in each of the 12 months starting with the current one (dates recur yearly), ordered by month then day.
+     */
     get: operations['getVaultImportantDateReport'];
     put?: never;
     post?: never;
@@ -3239,7 +3974,10 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** The user's mood for every day of a year */
+    /**
+     * The user's mood for every day of a year
+     * @description Mood tracking events of the user's own contact in the vault.
+     */
     get: operations['getVaultMoodTrackingReport'];
     put?: never;
     post?: never;
@@ -3256,7 +3994,10 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** Search the vault's contacts, notes and groups */
+    /**
+     * Search the vault's contacts, notes and groups
+     * @description LIKE match (X019) on contact first/last/middle name, nickname and maiden name; note title and body; group name. Without `q` every list is empty. The page only searches from 3 characters.
+     */
     get: operations['searchVault'];
     put?: never;
     post?: never;
@@ -3276,7 +4017,10 @@ export interface paths {
     /** List the vault's journal post tags, by name */
     get: operations['listVaultTags'];
     put?: never;
-    /** Create a tag */
+    /**
+     * Create a tag
+     * @description Editors can create tags (the post editor creates one before assigning it, R148). `slug` is derived from `name`.
+     */
     post: operations['createVaultTag'];
     delete?: never;
     options?: never;
@@ -3294,11 +4038,17 @@ export interface paths {
     get?: never;
     put?: never;
     post?: never;
-    /** Delete a tag */
+    /**
+     * Delete a tag
+     * @description Removes it from every post.
+     */
     delete: operations['deleteVaultTag'];
     options?: never;
     head?: never;
-    /** Rename a tag */
+    /**
+     * Rename a tag
+     * @description Recomputes `slug`.
+     */
     patch: operations['updateVaultTag'];
     trace?: never;
   };
@@ -3309,7 +4059,10 @@ export interface paths {
       path?: never;
       cookie?: never;
     };
-    /** Uncompleted tasks of the vault, grouped by contact */
+    /**
+     * Uncompleted tasks of the vault, grouped by contact
+     * @description Contacts with at least one uncompleted task, sorted by last name (locale collation); each contact's tasks by `due_at` ascending. Completing a task is updateContactTask.
+     */
     get: operations['listVaultTasks'];
     put?: never;
     post?: never;
@@ -3385,6 +4138,7 @@ export interface components {
       last_name?: string | null;
       /** @description The user's first password; they can change it in their profile. */
       password?: string | null;
+      /** @description Must equal `password`. */
       password_confirmation?: string | null;
       username?: string | null;
     };
@@ -3593,6 +4347,7 @@ export interface components {
       last_name?: string | null;
       /** @description The first user's password; they can change it in their profile. */
       password?: string | null;
+      /** @description Must equal `password`. */
       password_confirmation?: string | null;
       username?: string | null;
     };
@@ -3619,6 +4374,7 @@ export interface components {
     Bootstrap: {
       instance: components['schemas']['Instance'];
       user: components['schemas']['CurrentUser'];
+      /** @description The user's vaults in their account, sorted by name (collation-aware). */
       vaults: components['schemas']['BootstrapVault'][];
     };
     /** @description What the layout shows for a vault (today `layoutData.vault`). */
@@ -4735,6 +5491,7 @@ export interface components {
       /** Format: uuid */
       id: string;
       is_account_administrator: boolean;
+      /** @description Whether the user administers this install (X010). */
       is_instance_administrator: boolean;
       last_name?: string | null;
       preferences: components['schemas']['UserPreferences'];
@@ -5688,6 +6445,7 @@ export interface components {
     };
     LoginCredentials: {
       password?: string | null;
+      /** @description Keep the session for 5 years instead of the session lifetime. */
       remember?: boolean;
       username?: string | null;
     };
@@ -5831,7 +6589,10 @@ export interface components {
       active: boolean;
       /** Format: date-time */
       created_at: string;
-      /** Format: int32 */
+      /**
+       * Format: int32
+       * @description Consecutive send failures; at 10 (`max_notification_failures`) the channel is deactivated.
+       */
       fails: number;
       /** Format: int64 */
       id: number;
@@ -5844,7 +6605,10 @@ export interface components {
       updated_at: string;
       /** @description The Pushover user key (the application token is never sent back). */
       user_key: string;
-      /** Format: date-time */
+      /**
+       * Format: date-time
+       * @description When Pushover accepted the keys (at creation).
+       */
       verified_at?: string | null;
     };
     NotificationChannelCreate: {
@@ -5886,6 +6650,7 @@ export interface components {
       total: number;
     };
     PasswordConfirmation: {
+      /** @description The current password. */
       password?: string | null;
     };
     PasswordConfirmationStatus: {
@@ -5894,9 +6659,11 @@ export interface components {
     PasswordUpdate: {
       current_password?: string | null;
       password?: string | null;
+      /** @description Must equal `password`. */
       password_confirmation?: string | null;
     };
     PersonalAccessToken: {
+      /** @description `read` allows GET and HEAD; anything else needs `write`. */
       abilities: string[];
       /** Format: date-time */
       created_at: string;
@@ -6276,6 +7043,7 @@ export interface components {
       first_name?: string | null;
       last_name?: string | null;
       password?: string | null;
+      /** @description Must equal `password`. */
       password_confirmation?: string | null;
       username?: string | null;
     };
@@ -6790,6 +7558,7 @@ export interface components {
       data: components['schemas']['Timezone'][];
     };
     TwoFactorChallenge: {
+      /** @description TOTP code. */
       code?: string | null;
       recovery_code?: string | null;
     };
@@ -6800,9 +7569,12 @@ export interface components {
       recovery_codes: string[];
     };
     TwoFactorSetup: {
+      /** @description `otpauth://totp/...` URL encoded in the QR code. */
       otpauth_url: string;
+      /** @description SVG markup of the QR code. */
       qr_code_svg: string;
       recovery_codes: string[];
+      /** @description Base32 TOTP secret for manual entry. */
       secret: string;
     };
     /** @description One scheduled occurrence of a contact reminder. */
@@ -6818,6 +7590,7 @@ export interface components {
     UserPreferences: {
       /** @description `last_updated`, `asc` or `desc`. */
       contact_sort_order: string;
+      /** @description Moment-style pattern the client formats dates with. */
       date_format: string;
       /** @description `google_maps` or `open_street_maps`. */
       default_map_site: string;
@@ -6826,7 +7599,9 @@ export interface components {
       locale: string;
       /** @description How contact names are built, e.g. `%first_name% %last_name%`. */
       name_order: string;
+      /** @description `locale` uses the locale's convention. */
       number_format: string;
+      /** @description IANA zone id (see listReferenceTimezones); null means UTC. */
       timezone?: string | null;
     };
     UserPreferencesUpdate: {
@@ -6838,8 +7613,10 @@ export interface components {
       /** @description `km` or `mi`. */
       distance_format?: string | null;
       locale?: string | null;
+      /** @description Must contain at least one variable and an even number of `%`. */
       name_order?: string | null;
       number_format?: string | null;
+      /** @description A zone id from listReferenceTimezones. */
       timezone?: string | null;
     };
     /** @description A user as other users see them; `contact` is the user's own contact in
@@ -6859,7 +7636,10 @@ export interface components {
       created_at: string;
       /** @description `activity`, `life_events` or `life_metrics`. */
       default_activity_tab: string;
-      /** Format: int64 */
+      /**
+       * Format: int64
+       * @description Template given to new contacts; templates come from area B2's template list.
+       */
       default_template_id?: number | null;
       description?: string | null;
       /** Format: uuid */
@@ -6973,6 +7753,7 @@ export interface components {
        * @description 100 manager, 200 editor, 300 viewer.
        */
       permission: number;
+      /** @description `user.contact` is the user's own contact in this vault. */
       user: components['schemas']['UserSummary'];
     };
     VaultMemberCandidateList: {
@@ -7039,7 +7820,10 @@ export interface components {
     };
     VaultUpdate: {
       default_activity_tab?: string | null;
-      /** Format: int64 */
+      /**
+       * Format: int64
+       * @description Must be a template of the account.
+       */
       default_template_id?: number | null;
       description?: string | null;
       name?: string | null;

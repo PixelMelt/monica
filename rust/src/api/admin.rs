@@ -143,6 +143,7 @@ async fn load(state: &AppState, ids: Option<Vec<Uuid>>) -> ApiResult<Vec<AdminAc
     operation_id = "listAdminAccounts",
     tag = "Admin",
     summary = "The accounts of this install",
+    description = "Oldest first, each with its users and how much it holds.",
     responses((status = 200, description = "Oldest first.", body = AdminAccountList), (status = 403, description = "Not an instance administrator.")),
     extensions(("x-permission" = json!("instance:admin")), ("x-inventory" = json!(["X010"])), ("x-services" = json!([])))
 )]
@@ -158,6 +159,7 @@ pub struct AdminAccountCreate {
     pub username: Option<String>,
     /// The first user's password; they can change it in their profile.
     pub password: Option<String>,
+    /// Must equal `password`.
     pub password_confirmation: Option<String>,
 }
 
@@ -221,6 +223,7 @@ pub async fn create_admin_account(
     operation_id = "deleteAdminAccount",
     tag = "Admin",
     summary = "Delete an account with its users, vaults and files",
+    description = "Sensitive action (api-design.md §7.4). 409 for the caller's own account.",
     params(("account_id" = uuid::Uuid, Path)),
     request_body = PasswordConfirmation,
     responses(

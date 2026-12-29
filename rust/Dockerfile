@@ -4,16 +4,15 @@
 # Context: the repository root (the server embeds lang/ and serves the SPA).
 
 ## The SPA
-FROM node:22 AS spa
+FROM oven/bun:1.4 AS spa
 WORKDIR /src
-COPY package.json yarn.lock .yarnrc.yml ./
-COPY .yarn ./.yarn
-RUN corepack enable && HUSKY=0 yarn install --immutable
+COPY package.json bun.lock bunfig.toml ./
+RUN HUSKY=0 bun install --frozen-lockfile
 COPY index.html vite.config.js eslint.config.js ./
 COPY public ./public
 COPY resources ./resources
 COPY lang ./lang
-RUN yarn build
+RUN bun run build
 
 ## The server
 FROM rust:1 AS server

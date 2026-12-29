@@ -7,12 +7,11 @@ updates:
     schedule:
       interval: weekly
 
-  # Maintain dependencies for npm
-  - package-ecosystem: npm
+  # Maintain dependencies for Bun
+  - package-ecosystem: bun
     directory: '/'
     schedule:
       interval: weekly
-    versioning-strategy: lockfile-only
 
   # Maintain dependencies for Cargo
   - package-ecosystem: cargo

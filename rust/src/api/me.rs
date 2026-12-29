@@ -31,6 +31,7 @@ use crate::validate::{Validator, clean};
     operation_id = "getMe",
     tag = "Me",
     summary = "The logged-in user",
+    description = "Also replaces `GET /api/user` (R329) and the user part of the profile page (V029).",
     responses((status = 200, description = "The user.", body = CurrentUser), (status = 401, description = "Not logged in.")),
     extensions(("x-permission" = json!("user")), ("x-inventory" = json!(["R329", "V029"])), ("x-services" = json!([])))
 )]
@@ -51,6 +52,7 @@ pub struct CurrentUserUpdate {
     operation_id = "updateMe",
     tag = "Me",
     summary = "Change name or username",
+    description = "The username is kept trimmed and in lower case, and must be no other user's.",
     request_body = CurrentUserUpdate,
     responses((status = 200, description = "The user.", body = CurrentUser), (status = 422, description = "Validation failed.")),
     extensions(("x-permission" = json!("user")), ("x-inventory" = json!(["V013"])), ("x-services" = json!(["UpdateUserProfileInformation"])))
@@ -83,6 +85,7 @@ pub async fn update_me(
 pub struct PasswordUpdate {
     pub current_password: Option<String>,
     pub password: Option<String>,
+    /// Must equal `password`.
     pub password_confirmation: Option<String>,
 }
 
@@ -92,6 +95,7 @@ pub struct PasswordUpdate {
     operation_id = "updateMyPassword",
     tag = "Me",
     summary = "Change the password",
+    description = "Wrong `current_password`: 422 on it. Deletes pending reset tokens and ends the user's other sessions (today through `AuthenticateSession`); the current session stays.",
     request_body = PasswordUpdate,
     responses((status = 204, description = "Changed."), (status = 422, description = "Validation failed.")),
     extensions(("x-permission" = json!("user")), ("x-inventory" = json!(["V014"])), ("x-services" = json!(["UpdateUserPassword"])))
@@ -152,6 +156,7 @@ pub struct BootstrapVault {
 #[derive(Serialize, ToSchema)]
 pub struct Bootstrap {
     pub user: CurrentUser,
+    /// The user's vaults in their account, sorted by name (collation-aware).
     pub vaults: Vec<BootstrapVault>,
     pub instance: Instance,
 }
@@ -162,6 +167,7 @@ pub struct Bootstrap {
     operation_id = "getBootstrap",
     tag = "Me",
     summary = "Everything the layout needs (aggregate)",
+    description = "Aggregate (api-design.md §12) replacing `VaultIndexViewHelper::layoutData` and the shared Inertia props: the user with preferences, their vaults with permission and tab visibility, and the instance info (footer version).",
     responses((status = 200, description = "The bootstrap data.", body = Bootstrap)),
     extensions(("x-permission" = json!("user")), ("x-inventory" = json!([])), ("x-services" = json!([])))
 )]
@@ -197,6 +203,7 @@ pub async fn get_bootstrap(State(state): State<AppState>, Auth(id): Auth) -> Api
     operation_id = "getMyPreferences",
     tag = "Me",
     summary = "Display and format preferences",
+    description = "Feeds the preferences page (R212). Its option lists are the enums of `UserPreferences`, the locales come from getInstance and the timezones from listReferenceTimezones; the formatted examples (name, dates, numbers) are built by the client.",
     responses((status = 200, description = "The preferences.", body = UserPreferences)),
     extensions(("x-permission" = json!("user")), ("x-inventory" = json!(["R212"])), ("x-services" = json!([])))
 )]
@@ -268,6 +275,7 @@ pub fn describe_agent(ua: &str) -> (Option<String>, Option<String>, bool) {
     operation_id = "listMySessions",
     tag = "Me",
     summary = "The user's browser sessions, most recent first",
+    description = "Rows of `sessions` for this user, most recently active first, for the profile page (V029). Session ids are never returned.",
     responses((status = 200, description = "The sessions.", body = SessionList)),
     extensions(("x-permission" = json!("user")), ("x-inventory" = json!(["V029"])), ("x-services" = json!([])))
 )]
@@ -308,6 +316,7 @@ pub async fn list_my_sessions(
     operation_id = "logOutOtherSessions",
     tag = "Me",
     summary = "Log out every other browser session",
+    description = "Deletes this user's `sessions` rows except the current one (X026). Sensitive action; wrong password: 422 on `password`.",
     request_body = PasswordConfirmation,
     responses((status = 204, description = "Done."), (status = 403, description = "`password_confirmation_required`.")),
     extensions(("x-permission" = json!("user")), ("x-inventory" = json!(["V030"])), ("x-services" = json!([])))
@@ -330,6 +339,7 @@ pub struct PersonalAccessToken {
     #[schema(value_type = i64)]
     pub id: Id,
     pub name: String,
+    /// `read` allows GET and HEAD; anything else needs `write`.
     pub abilities: Vec<String>,
     #[schema(value_type = Option<String>, format = DateTime)]
     pub last_used_at: Option<Timestamp>,
@@ -366,6 +376,7 @@ pub struct PersonalAccessTokenList {
     operation_id = "listMyTokens",
     tag = "Me",
     summary = "The user's API tokens",
+    description = "Ordered by `created_at`. The token values are never returned again.",
     responses((status = 200, description = "The tokens.", body = PersonalAccessTokenList)),
     extensions(("x-permission" = json!("user")), ("x-inventory" = json!(["V033"])), ("x-services" = json!([])))
 )]
@@ -411,6 +422,7 @@ fn check_abilities(v: &mut Validator, abilities: &[String]) {
     operation_id = "createMyToken",
     tag = "Me",
     summary = "Create an API token",
+    description = "Returns the plain-text token once; only its SHA-256 is stored (X027). Cookie session only: a bearer token gets 403 `forbidden`.",
     request_body = PersonalAccessTokenCreate,
     responses(
         (status = 201, description = "Created; the plain token is shown once.", body = PersonalAccessTokenCreated),
@@ -455,6 +467,7 @@ async fn my_token(state: &AppState, user: Uuid, token_id: Id) -> ApiResult<perso
     operation_id = "updateMyToken",
     tag = "Me",
     summary = "Change a token's abilities",
+    description = "Cookie session only, so a token can't widen its own abilities.",
     params(("token_id" = i64, Path)),
     request_body = PersonalAccessTokenUpdate,
     responses((status = 200, description = "The token.", body = PersonalAccessToken), (status = 404, description = "Not found.")),
@@ -501,8 +514,11 @@ pub async fn delete_my_token(
 
 #[derive(Serialize, ToSchema)]
 pub struct TwoFactorSetup {
+    /// Base32 TOTP secret for manual entry.
     pub secret: String,
+    /// `otpauth://totp/...` URL encoded in the QR code.
     pub otpauth_url: String,
+    /// SVG markup of the QR code.
     pub qr_code_svg: String,
     pub recovery_codes: Vec<String>,
 }
@@ -518,6 +534,7 @@ pub struct TwoFactorRecoveryCodes {
     operation_id = "enableTwoFactor",
     tag = "Me",
     summary = "Start enabling 2FA",
+    description = "Generates a TOTP secret and 8 recovery codes, replacing an unconfirmed secret. 2FA is active only after confirmTwoFactor. 409 when 2FA is already confirmed. Sensitive action.",
     request_body = PasswordConfirmation,
     responses(
         (status = 200, description = "The new secret and recovery codes.", body = TwoFactorSetup),
@@ -560,6 +577,7 @@ pub struct TwoFactorConfirm {
     operation_id = "confirmTwoFactor",
     tag = "Me",
     summary = "Confirm 2FA with a first code",
+    description = "Sets `two_factor_confirmed_at`; from then on login asks for a code. Wrong code or no pending secret: 422 on `code`.",
     request_body = TwoFactorConfirm,
     responses((status = 204, description = "2FA is on."), (status = 422, description = "Wrong code or no pending secret.")),
     extensions(("x-permission" = json!("user")), ("x-inventory" = json!(["V021"])), ("x-services" = json!(["ConfirmTwoFactorAuthentication"])))
@@ -589,6 +607,7 @@ pub async fn confirm_two_factor(
     operation_id = "disableTwoFactor",
     tag = "Me",
     summary = "Turn 2FA off",
+    description = "Clears the secret, recovery codes and confirmation. Sensitive action.",
     request_body = PasswordConfirmation,
     responses((status = 204, description = "2FA is off."), (status = 403, description = "`password_confirmation_required`.")),
     extensions(("x-permission" = json!("user")), ("x-inventory" = json!(["V022"])), ("x-services" = json!(["DisableTwoFactorAuthentication"])))
@@ -614,6 +633,7 @@ pub async fn disable_two_factor(
     operation_id = "getTwoFactorRecoveryCodes",
     tag = "Me",
     summary = "The current recovery codes",
+    description = "Empty list when 2FA has no secret. Sensitive action; as a GET has no body, it needs the session confirmation (bearer clients regenerate instead).",
     responses((status = 200, description = "The codes.", body = TwoFactorRecoveryCodes), (status = 403, description = "`password_confirmation_required`.")),
     extensions(("x-permission" = json!("user")), ("x-inventory" = json!(["V025"])), ("x-services" = json!([])))
 )]
@@ -632,6 +652,7 @@ pub async fn get_two_factor_recovery_codes(
     operation_id = "regenerateTwoFactorRecoveryCodes",
     tag = "Me",
     summary = "Replace the recovery codes",
+    description = "409 when 2FA has no secret. Sensitive action.",
     request_body = PasswordConfirmation,
     responses(
         (status = 200, description = "The new codes.", body = TwoFactorRecoveryCodes),
@@ -675,10 +696,12 @@ mod tests {
 
 #[derive(Deserialize, ToSchema)]
 pub struct UserPreferencesUpdate {
+    /// Must contain at least one variable and an even number of `%`.
     pub name_order: Option<String>,
     /// `last_updated`, `asc` or `desc`.
     pub contact_sort_order: Option<String>,
     pub date_format: Option<String>,
+    /// A zone id from listReferenceTimezones.
     pub timezone: Option<String>,
     pub number_format: Option<String>,
     /// `km` or `mi`.
@@ -694,6 +717,7 @@ pub struct UserPreferencesUpdate {
     operation_id = "updateMyPreferences",
     tag = "Me",
     summary = "Change display and format preferences",
+    description = "One field per former form (R213–R219) plus the contacts list sort (R038).",
     request_body = UserPreferencesUpdate,
     responses((status = 200, description = "The preferences.", body = UserPreferences), (status = 422, description = "Validation failed.")),
     extensions(
